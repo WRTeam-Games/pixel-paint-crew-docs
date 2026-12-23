@@ -335,6 +335,7 @@ flutter run</code></pre></div>
 <tr><td><code>app.name</code></td><td>The game's name</td></tr>
 <tr><td><code>app.tagline</code></td><td>A short line about the game. It must be there, but no screen shows it yet</td></tr>
 <tr><td><code>app.playText</code></td><td>The words on the big play button</td></tr>
+<tr><td><code>app.privacyPolicy</code></td><td>The https address of your privacy policy. A link to it shows in Settings. Leave it as <code>""</code> and no link shows, but both stores ask for one</td></tr>
 <tr><td><code>theme</code></td><td>Colours, corners and fonts. See <a href="#logo">Logo, icon and colours</a></td></tr>
 <tr><td><code>studioIntro.enabled</code></td><td>The WRTeam Games opening animation, on or off</td></tr>
 </table></div>
@@ -729,6 +730,7 @@ flutter run</code></pre></div>
 </ol>
 <h3>Turn it on</h3>
 <div class="code"><pre><code>"account": { "gameServices": true }</code></pre></div>
+<p>To use it on one kind of phone only, write <code>"android"</code> or <code>"ios"</code> instead of <code>true</code>.</p>
 <p>When a player signs in, the save on the phone and the one in the cloud are joined. The best stars, everything bought and the larger number of coins are kept.</p>
 </section>
 
