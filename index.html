@@ -190,7 +190,7 @@ flutter doctor</code></pre></div>
 <h4>Check the code and settings</h4>
 <div class="code"><pre><code>flutter analyze
 flutter test</code></pre></div>
-<p><code>flutter analyze</code> should say "No issues found". The tests play levels by themselves, so they take a while. Some tests check the settings the game came with, so one can fail after you change prices or packs. Read its message before you worry.</p>
+<p><code>flutter analyze</code> should say "No issues found". The tests play levels by themselves, so they take a while. Some tests expect the settings the game came with, so a few can fail after you change the road, prices or packs. That alone doesn't mean your game is broken. Run the tests once before your first change, so you know they pass on your computer.</p>
 <h4>See the ads and shop without any account</h4>
 <p>This opens the game in Chrome with pretend ads and example prices:</p>
 <div class="code"><pre><code>flutter run -d chrome --dart-define=SAMPLE_STORE=true</code></pre></div>
@@ -252,7 +252,7 @@ to    android/app/src/main/kotlin/com/mystudio/blockgarage/MainActivity.kt</code
 <div class="code"><pre><code>flutter clean
 flutter pub get
 flutter run</code></pre></div>
-<p>To be sure nothing is left, search the whole project for <code>wrteam.games.pixelpaintcrew</code>. It should find nothing.</p>
+<p>To be sure nothing is left, search the whole project for <code>wrteam.games.pixelpaintcrew</code>. Only <code>README.md</code> may still mention it.</p>
 
 <h3>The opening animation</h3>
 <p>The game opens with a short WRTeam Games animation. To turn it off, set this in <code>brand.json</code>:</p>
@@ -506,7 +506,7 @@ flutter run</code></pre></div>
 </ul>
 <p>Then build the pack you changed, here pack 1:</p>
 <div class="code"><pre><code>dart run tool/build_levels.dart 1</code></pre></div>
-<p>The tool works out the vehicles for all five roads and checks that every level can be won. This can take a few minutes. Without a number it goes through all ten packs. Pictures you didn't change are kept.</p>
+<p>The tool works out the vehicles for all five roads and checks that every level can be won. This can take a few minutes. Without a number it goes through all ten packs. Levels that are already good are kept.</p>
 <p>To jump straight to one level on your phone, without touching the saved progress:</p>
 <div class="code"><pre><code>flutter run -t tool/level.dart --dart-define=LEVEL=100</code></pre></div>
 </section>
