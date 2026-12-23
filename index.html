@@ -636,6 +636,11 @@ flutter run</code></pre></div>
   <li>Open the Shop and tap <strong>Free coins</strong>.</li>
 </ol>
 <p>New ad units can take an hour or longer before they show anything. If there is no ad, the terminal says why, in a line that starts with <code>Banner:</code>, <code>Rewarded:</code> or <code>Interstitial:</code>.</p>
+<p>While you work, the game always shows Google's test ads. Your own ids are used in release builds only, because looking at your own ads can get your account limited. For a release build with test ads, add <code>--dart-define=TEST_ADS=true</code>.</p>
+<h3>A banner on the web</h3>
+<p>The web version can show one <a href="https://adsense.google.com/">AdSense</a> banner on the menus. Your site needs AdSense approval first. Create a <strong>Display</strong> ad unit, then fill in <code>brand.json</code>:</p>
+<div class="code"><pre><code>"web": { "client": "ca-pub-0000000000000000", "slot": "0000000000", "allowedCheck": "" }</code></pre></div>
+<p>Leave <code>client</code> and <code>slot</code> as <code>""</code> for no web ads. The banner stays off when the game is shown inside a frame on another page, because AdSense does not allow that. Reward buttons stay hidden in browsers.</p>
 <p>AdMob also asks for a file called <code>app-ads.txt</code> on your own website. AdMob shows its content under Apps, then <strong>app-ads.txt</strong>.</p>
 <div class="note"><strong>Is your game for children?</strong> The game doesn't mark its ad requests as child-directed. If you choose an audience that includes children in Google Play or the App Store, stricter ad rules apply, and a developer must adjust the ads first.</div>
 </section>
