@@ -351,6 +351,9 @@ flutter run</code></pre></div>
 <tr><td><code>levels.packs</code></td><td>Which packs to use, from 1 to 10</td></tr>
 <tr><td><code>levels.count</code></td><td>How many of those levels to offer. <code>0</code> means all</td></tr>
 <tr><td><code>levels.climb</code></td><td>Puts levels in waves of ten, with a Hard and a Super hard one. <code>false</code> plays the packs in order</td></tr>
+<tr><td><code>levels.difficulty</code></td><td><code>normal</code> uses every level. <code>gentle</code> leaves out the hardest 30%, and <code>steep</code> the easiest 20%. The first six levels are always easy</td></tr>
+<tr><td><code>levels.largestPicture</code></td><td>Leaves out pictures wider than this many blocks, from <code>16</code> to <code>40</code></td></tr>
+<tr><td><code>levels.mostLanes</code></td><td>Leaves out levels with more vehicle lanes than this, from <code>4</code> to <code>6</code></td></tr>
 <tr><td><code>levels.shuffle</code></td><td>Mixes the levels, in the same way for every player. This turns the waves off</td></tr>
 <tr><td><code>levels.unlockAll</code></td><td><code>true</code> opens every level from the start</td></tr>
 <tr><td><code>levels.giftEvery</code>, <code>levels.giftCoins</code></td><td>A present on the road map after every so many levels, and its coins. <code>giftEvery: 0</code> turns presents off</td></tr>
@@ -507,13 +510,14 @@ flutter run</code></pre></div>
 }</code></pre></div>
 <ul>
   <li><code>rows</code> must have <code>size</code> lines of <code>size</code> characters. A dot is empty. <code>0</code> is the first colour in <code>palette</code>, <code>1</code> the second, and so on.</li>
-  <li>Use colours that are easy to tell apart. The levels in the game use up to six.</li>
+  <li>Use colours that are easy to tell apart. The levels in the game use up to seven.</li>
   <li>Every <code>id</code> must be different.</li>
   <li><strong>Keep exactly 100 pictures in each pack.</strong> Replace a picture instead of adding one, because the daily picture counts on 100.</li>
 </ul>
 <p>Then build the pack you changed, here pack 1:</p>
 <div class="code"><pre><code>dart run tool/build_levels.dart 1</code></pre></div>
 <p>The tool works out the vehicles for all five roads and checks that every level can be won. This can take a few minutes. Without a number it goes through all ten packs. Levels that are already good are kept.</p>
+<p>Want whole packs harder or easier? Change <code>Target.of</code> in <code>lib/engine/level_builder.dart</code>, delete the pack's file in <code>assets/levels/</code>, and build it again.</p>
 <p>To jump straight to one level on your phone, without touching the saved progress:</p>
 <div class="code"><pre><code>flutter run -t tool/level.dart --dart-define=LEVEL=100</code></pre></div>
 </section>
@@ -1140,6 +1144,8 @@ pubspec.yaml    version, packages, and the list of asset folders</code></pre></d
   <li>Reminders on Android, iOS and macOS, with your own words and quiet hours</li>
   <li>Play statistics with Firebase Analytics</li>
   <li>Push messages with Firebase Cloud Messaging, which can open a screen or a level</li>
+  <li>Classic levels are harder and grow: pictures from 16 to 40 blocks wide, and four to six lanes of vehicles. New settings: <code>levels.difficulty</code>, <code>levels.largestPicture</code> and <code>levels.mostLanes</code></li>
+  <li>The garage shows three cards in a row on phones, and one swipe is enough to go back on Android</li>
   <li>Players get their Google, Apple, Play Games or Game Center name when they sign in</li>
   <li>New switches in Settings: Reminders, Game news and Share play stats</li>
   <li>New in <code>brand.json</code>: <code>notifications</code> and <code>analytics</code>. If you update, copy both parts into yours, and add <code>notifications.json</code></li>
