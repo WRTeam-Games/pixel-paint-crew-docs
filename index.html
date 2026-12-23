@@ -800,6 +800,7 @@ firebase deploy --only firestore:rules --project YOUR_PROJECT_ID</code></pre></d
   <li>The page should say "Everything is saved". In Firebase, open Firestore. You should see a <code>saves</code> collection with one entry.</li>
 </ol>
 <p>Players can sign out or delete their account and cloud save on the same page.</p>
+<p>New players are called "Painter" and a number. When they sign in with Google, Apple, Play Games or Game Center, the game takes their name from there. They can change it on the Profile page, and a name they chose is never replaced.</p>
 <div class="note"><strong>Keep login.json to yourself.</strong> Git ignores it, so it won't end up in a shared project. Check it isn't in a zip you send to someone.</div>
 </section>
 
@@ -1139,6 +1140,7 @@ pubspec.yaml    version, packages, and the list of asset folders</code></pre></d
   <li>Reminders on Android, iOS and macOS, with your own words and quiet hours</li>
   <li>Play statistics with Firebase Analytics</li>
   <li>Push messages with Firebase Cloud Messaging, which can open a screen or a level</li>
+  <li>Players get their Google, Apple, Play Games or Game Center name when they sign in</li>
   <li>New switches in Settings: Reminders, Game news and Share play stats</li>
   <li>New in <code>brand.json</code>: <code>notifications</code> and <code>analytics</code>. If you update, copy both parts into yours, and add <code>notifications.json</code></li>
 </ul>
