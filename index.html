@@ -526,14 +526,16 @@ flutter run</code></pre></div>
 
 <section id="tower">
 <h2><img src="assets/icons/gift.webp" alt="">Tower</h2>
-<p>The second way to play, without a timer. Players build more than 100 items out of blocks, one floor at a time.</p>
-<div class="shots"><figure><img src="assets/img/towers.webp" width="393" height="852" loading="lazy" alt="List of towers"><figcaption>Finished towers stand in full colour</figcaption></figure><figure><img src="assets/img/tower-play.webp" width="393" height="852" loading="lazy" alt="Playing a tower"><figcaption>Choose a vehicle, then a side of the road. Both views are hit at the same time</figcaption></figure><figure><img src="assets/img/tower-won.webp" width="393" height="852" loading="lazy" alt="A finished tower"><figcaption>The finished item</figcaption></figure></div>
-<ol>
-  <li>The player chooses a vehicle. The numbers show how many blocks it would paint from each side.</li>
-  <li>They tap a side of the road, and the vehicle drives along it. It paints inwards until a block of another colour is in the way.</li>
-  <li>A vehicle with paint left needs a parking space. When no vehicle can paint any more, the player is stuck.</li>
-  <li>When a floor is full, the road climbs to the next one.</li>
-</ol>
+<p>The second way to play: the same game as the classic levels, in 3D. A building stands inside the road instead of a flat picture, and there are 112 of them.</p>
+<div class="shots"><figure><img src="assets/img/towers.webp" width="393" height="852" loading="lazy" alt="List of towers"><figcaption>Finished towers stand in their own little world. The ones to come are blueprints</figcaption></figure><figure><img src="assets/img/tower-play.webp" width="393" height="852" loading="lazy" alt="Playing a tower"><figcaption>The vehicles drive around the building and paint it floor by floor</figcaption></figure><figure><img src="assets/img/tower-won.webp" width="393" height="852" loading="lazy" alt="A finished tower"><figcaption>The finished item</figcaption></figure></div>
+<ul>
+  <li>Vehicles, lanes, parking, boosters, combos, gold blocks, speed and stars work as in a classic level.</li>
+  <li>When a floor is full, the road climbs to the next one. Vehicles on the road just drive on.</li>
+  <li>The floor to build now is on top, with a white line round it. Flat tiles show the colours it needs and pop up into blocks when they are painted. The numbers at the side show how many are left. A drag turns the building.</li>
+</ul>
+<h3>Turn towers off</h3>
+<p>Don't want this mode? In <code>brand.json</code>, set <code>tower</code> to <code>false</code> under <code>modes</code>. The Tower button, the list and everything about towers is gone, and the classic levels stay as they are.</p>
+<div class="code"><pre><code>"modes": { "classic": true, "tower": false }</code></pre></div>
 <h3>Choose what to offer</h3>
 <div class="code"><pre><code>"modes": { "classic": true, "tower": true },
 "tower": {
@@ -541,8 +543,7 @@ flutter run</code></pre></div>
   "unlockAll": false,
   "count": 0,
   "items": [],
-  "extraBays": 0,
-  "undo": true
+  "extraBays": 0
 }</code></pre></div>
 <div class="scroll"><table>
 <tr><th>Setting</th><th>What it does</th></tr>
@@ -552,7 +553,6 @@ flutter run</code></pre></div>
 <tr><td><code>tower.count</code></td><td>How many towers to offer, starting with the easiest. <code>0</code> means all</td></tr>
 <tr><td><code>tower.items</code></td><td>Only these towers, in your order, such as <code>["Cactus", "Pagoda"]</code>. The names are in <code>assets/towers/towers.json</code>. <code>[]</code> means all</td></tr>
 <tr><td><code>tower.extraBays</code></td><td>Extra parking spaces in every tower. More makes them easier</td></tr>
-<tr><td><code>tower.undo</code></td><td>Whether players can take back a drive. Three stars are for never doing so</td></tr>
 <tr><td><code>economy.towerCoins</code></td><td>Coins for building a tower the first time. Each star adds <code>economy.starCoins</code></td></tr>
 </table></div>
 <div class="note"><strong>Only Tower?</strong> The Levels sign goes away, and the home screen shows the next tower. The daily picture is a classic level, so set <code>daily.enabled</code> to <code>false</code> if you don't want it.</div>
@@ -582,7 +582,7 @@ dart run tool/build_towers.dart</code></pre></div>
   <li>In <code>brand.json</code>, add the crew to <code>skins</code>:
 <div class="code"><pre><code>{ "id": "my_crew", "name": "My crew", "coins": 500 }</code></pre></div></li>
 </ol>
-<h4>The five views</h4>
+<h4>The views</h4>
 <figure><img src="assets/img/views.webp" width="1250" height="284" loading="lazy" alt="The car from the views top, gun, parked, hero and front"><figcaption><code>top</code> and <code>gun</code> are used on the road, <code>parked</code> in the lanes, <code>hero</code> and <code>front</code> in menus.</figcaption></figure>
 <h4>The layers</h4>
 <figure><img src="assets/img/layers.webp" width="1260" height="244" loading="lazy" alt="Shadow, base, paint, accent and gloss layers, and the finished car"></figure>
@@ -592,6 +592,7 @@ dart run tool/build_towers.dart</code></pre></div>
   <li><code>accent</code> is grey too. It takes the trim colour from <code>paints</code>.</li>
   <li><code>gloss</code> is the shine on top.</li>
   <li><code>shadow</code> is needed for <code>hero</code> and <code>front</code> only.</li>
+  <li><code>turn</code> is a sixth view, for <a href="#tower">Tower</a>: the vehicle from 24 sides in one picture, six in a row. Without it, a plain box car drives there.</li>
 </ul>
 <p>Every file must be there. If a layer has nothing to show, use an empty, see-through picture.</p>
 <p><code>skin.json</code> in the same folder says where the cannon turns (<code>pivot</code>), how wide the number plate is (<code>plate</code>) and where its centre sits (<code>number</code>). In <code>number</code>, <code>0</code> is the left or top edge of the picture and <code>1</code> the right or bottom.</p>
@@ -916,7 +917,7 @@ firebase deploy --only firestore:rules --project YOUR_PROJECT_ID</code></pre></d
 <tr><td><code>booster_used</code></td><td>A lifeline: booster and paid (coins, ad, free or stock)</td></tr>
 <tr><td><code>reward_ad</code></td><td>An ad watched for a reward: place and result (earned, closedEarly or unavailable)</td></tr>
 <tr><td><code>ad_break</code></td><td>A full-screen ad between levels: level</td></tr>
-<tr><td><code>tower_start</code>, <code>tower_win</code>, <code>tower_stuck</code></td><td>A tower: tower and item, and for a win its stars and sends, or the floor it got stuck on</td></tr>
+<tr><td><code>tower_start</code>, <code>tower_win</code>, <code>tower_lose</code>, <code>tower_quit</code></td><td>The same as for a level. <code>level</code> is the number of the tower and <code>picture</code> its name</td></tr>
 <tr><td><code>crew_bought</code>, <code>paint_bought</code>, <code>picture_bought</code></td><td>Something bought with coins: item and coins</td></tr>
 <tr><td><code>gift_opened</code>, <code>quest_done</code>, <code>quest_chest</code></td><td>Rewards collected</td></tr>
 <tr><td><code>shop_buy</code>, <code>shop_paid</code></td><td>A purchase started, and one that was paid: item</td></tr>
@@ -1185,7 +1186,7 @@ pubspec.yaml    version, packages, and the list of asset folders</code></pre></d
 <h2><img src="assets/icons/daily.webp" alt="">Changelog</h2>
 <h3>Version 1.1.0</h3>
 <ul>
-  <li>Tower, a second way to play: more than 100 items to build floor by floor, without a timer</li>
+  <li>Tower, a second way to play: the same game in 3D, with 112 items to build floor by floor. It can be turned off</li>
   <li>Reminders on Android, iOS and macOS, with your own words and quiet hours</li>
   <li>Play statistics with Firebase Analytics</li>
   <li>Push messages with Firebase Cloud Messaging, which can open a screen or a level</li>
