@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pixel Paint Crew: setup guide</title>
+<meta name="description" content="How to set up, rename, restyle and publish Pixel Paint Crew, a Flutter colour puzzle game for Android, iOS, web, macOS, Windows and Linux.">
+<meta name="theme-color" content="#0B4A55">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#start">Skip to the guide</a>
+
+<aside class="side" id="side">
+  <a class="brand" href="#top"><img src="assets/img/logo.webp" width="640" height="381" alt="Pixel Paint Crew"></a>
+  <div class="find"><input id="q" type="search" placeholder="Search this guide" aria-label="Search this guide" autocomplete="off"></div>
+  <nav aria-label="Guide">
+    <p>Get started</p>
+    <a href="#start">What you get</a>
+    <a href="#need">What you need</a>
+    <a href="#run">Run the game</a>
+    <a href="#test">Quick test</a>
+    <p>Make it yours</p>
+    <a href="#rename">Rename the app</a>
+    <a href="#logo">Logo, icon and colours</a>
+    <a href="#settings">All settings</a>
+    <a href="#levels">Roads, levels and packs</a>
+    <a href="#vehicles">Vehicles</a>
+    <a href="#pictures">Profile pictures</a>
+    <a href="#sounds">Sounds and music</a>
+    <p>Earn and connect</p>
+    <a href="#ads">Ads with AdMob</a>
+    <a href="#shop">In-app purchases</a>
+    <a href="#reviews">Store reviews</a>
+    <a href="#games">Play Games and Game Center</a>
+    <a href="#login">Google and Apple login</a>
+    <a href="#online">Online-only play</a>
+    <p>Publish</p>
+    <a href="#privacy">Privacy policy</a>
+    <a href="#android">Android release</a>
+    <a href="#ios">iOS release</a>
+    <a href="#web">Web and desktop</a>
+    <a href="#stores">Getting through review</a>
+    <p>Reference</p>
+    <a href="#help">Problems and answers</a>
+    <a href="#files">File structure</a>
+    <a href="#credits">Credits and licences</a>
+    <a href="#changes">Changelog</a>
+    <a href="#support">Support</a>
+    <div id="none">Nothing found. Try one simple word, such as "icon" or "coins".</div>
+  </nav>
+</aside>
+
+<main id="top">
+<div class="bar"><a href="#top"><img src="assets/img/logo.webp" width="640" height="381" alt="Pixel Paint Crew"></a><button class="menu" type="button" aria-controls="side">Menu</button></div>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <h1>Set up your paint crew</h1>
+    <p>This guide takes you from the download to a game with your own name, look, ads and store pages. You don't need to know how to code. Most changes happen in one settings file.</p>
+    <p>New to Flutter? Read the first four parts in order, then jump to what you need.</p>
+    <div class="go"><a class="btn" href="#run">Run the game</a><a class="btn alt" href="#rename">Make it yours</a></div>
+  </div>
+  <div class="phone"><img src="assets/img/home.webp" width="480" height="974" alt="The game's home screen"></div>
+</div></header>
+<div class="road" aria-hidden="true"></div>
+
+<div class="wrap">
+
+<section id="start">
+<h2><img src="assets/icons/gift.webp" alt="">What you get</h2>
+<p>Pixel Paint Crew is a colour puzzle game made with Flutter and the Flame game engine. Players send cars, trucks and cannons along a road. Each vehicle fires blocks of its colour into a pixel picture. A vehicle with paint left over needs a parking space, and running out of spaces ends the level.</p>
+<ul>
+  <li>The full source code for <strong>Android, iOS, web, macOS, Windows and Linux</strong></li>
+  <li><strong>1,000 levels</strong> in ten packs, plus a daily picture</li>
+  <li><strong>Five road layouts</strong>. You pick one for your game</li>
+  <li><strong>Eight vehicle crews</strong>, ten paint colour sets and 100 profile pictures</li>
+  <li>A garage, a road map with four lands, a coin shop, lifelines, combos and daily quests</li>
+  <li>AdMob ads and in-app purchases</li>
+  <li>Optional cloud saves: Play Games, Game Center, or Google and Apple login with your own Firebase project</li>
+  <li>Tools to redraw the icon, build levels and take store screenshots</li>
+</ul>
+<div class="shots">
+  <figure><img src="assets/img/map.webp" width="480" height="974" loading="lazy" alt="Road map"><figcaption><b>Road map</b></figcaption></figure>
+  <figure><img src="assets/img/road-loop.webp" width="480" height="1039" loading="lazy" alt="A level being painted"><figcaption><b>A level</b></figcaption></figure>
+  <figure><img src="assets/img/win.webp" width="480" height="1039" loading="lazy" alt="Finished picture with stars"><figcaption><b>Picture finished</b></figcaption></figure>
+  <figure><img src="assets/img/garage.webp" width="480" height="974" loading="lazy" alt="Garage with vehicle crews"><figcaption><b>Garage</b></figcaption></figure>
+</div>
+<p>On tablets, computers and the web, the screens rearrange to fill the space.</p>
+<figure class="framed"><img src="assets/img/wide-play.webp" width="1100" height="618" loading="lazy" alt="A level on a wide screen"></figure>
+
+<h3>Your licence</h3>
+<p>One CodeCanyon licence covers one finished app. CodeCanyon's rule is that a Regular licence is for apps that are free to the people who use them, and an Extended licence is for apps people must pay to use. Read the <a href="https://codecanyon.net/licenses/standard">licence terms</a> to see which one fits you.</p>
+</section>
+
+<section id="need">
+<h2><img src="assets/icons/settings.webp" alt="">What you need</h2>
+<div class="scroll"><table>
+<tr><th>For</th><th>You need</th></tr>
+<tr><td>Everything</td><td>Flutter <strong>3.47.7</strong> (stable), the version the game was built with. It includes Dart 3.13.5, the oldest Dart the project accepts</td></tr>
+<tr><td>Editing files</td><td>A code editor, such as <a href="https://code.visualstudio.com">Visual Studio Code</a> or Android Studio</td></tr>
+<tr><td>Android</td><td><a href="https://developer.android.com/studio">Android Studio</a>, on Windows, macOS or Linux</td></tr>
+<tr><td>iPhone, iPad and macOS</td><td>A Mac with <a href="https://developer.apple.com/xcode/">Xcode</a> and CocoaPods</td></tr>
+<tr><td>Web</td><td>Google Chrome</td></tr>
+<tr><td>Windows</td><td>A Windows computer with Visual Studio and its "Desktop development with C++" part</td></tr>
+<tr><td>Linux</td><td>A Linux computer with the packages in <a href="https://docs.flutter.dev/platform-integration/linux/setup">Flutter's Linux guide</a></td></tr>
+<tr><td>Redrawing icons</td><td>Python 3 with Pillow (<code>pip install pillow</code>)</td></tr>
+<tr><td>New 3D art (optional)</td><td>Blender 5</td></tr>
+</table></div>
+
+<h3>Devices your game will run on</h3>
+<div class="scroll"><table>
+<tr><th>Platform</th><th>Oldest version</th></tr>
+<tr><td>Android</td><td>Android 7.0 (API 24). The game targets Android 16 (API 36)</td></tr>
+<tr><td>iOS and iPadOS</td><td>15.0</td></tr>
+<tr><td>macOS</td><td>12.0</td></tr>
+</table></div>
+
+<h3>Accounts</h3>
+<p>You can run and change the game without any account. To publish, you need:</p>
+<ul>
+  <li>a <a href="https://play.google.com/console">Google Play Console</a> account for Android</li>
+  <li>an <a href="https://developer.apple.com/programs/">Apple Developer Program</a> membership for iPhone and iPad</li>
+  <li>an <a href="https://admob.google.com">AdMob</a> account, if you want ads</li>
+  <li>a <a href="https://console.firebase.google.com">Firebase</a> project, only if you want Google or Apple login</li>
+</ul>
+
+<h3>What works where</h3>
+<div class="scroll"><table>
+<tr><th></th><th>Android</th><th>iOS</th><th>Web</th><th>macOS</th><th>Windows, Linux</th></tr>
+<tr><td>Game</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>AdMob ads</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td><td>No</td></tr>
+<tr><td>In-app purchases</td><td>Yes</td><td>Yes</td><td>No</td><td>Yes</td><td>No</td></tr>
+<tr><td>Store review request</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td><td>No</td></tr>
+<tr><td>Cloud save</td><td>Play Games</td><td>Game Center or Apple login</td><td>Google login</td><td>Google login</td><td>Google login</td></tr>
+</table></div>
+<p>Where ads or purchases don't work, the game hides those buttons by itself.</p>
+</section>
+
+<section id="run">
+<h2><img src="assets/icons/levels.webp" alt="">Run the game</h2>
+<h3>1. Install Flutter</h3>
+<ol>
+  <li>Follow Flutter's own <a href="https://docs.flutter.dev/install">install guide</a> for your computer.</li>
+  <li>Open a terminal (Terminal on macOS and Linux, PowerShell on Windows) and check it:</li>
+</ol>
+<div class="code"><pre><code>flutter --version
+flutter doctor</code></pre></div>
+<p><code>flutter doctor</code> lists anything still missing for each platform. You only need ticks for the platforms you want.</p>
+
+<h3>2. Open the project</h3>
+<ol>
+  <li>Unzip the download to a short path without special characters, such as <code>C:\games\</code> or your home folder.</li>
+  <li>Open the project folder in your editor. It is the folder that contains the file <code>pubspec.yaml</code>.</li>
+  <li>Open a terminal <strong>in that same folder</strong>. In Visual Studio Code, choose Terminal, then New Terminal.</li>
+</ol>
+<div class="note"><strong>Every command in this guide</strong> is typed in the project folder unless it says otherwise.</div>
+
+<h3>3. Get the packages</h3>
+<div class="code"><pre><code>flutter pub get</code></pre></div>
+
+<h3>4. Start it</h3>
+<p>Connect a phone, or start an emulator, then run:</p>
+<div class="code"><pre><code>flutter run</code></pre></div>
+<p>If several devices are ready, Flutter asks which one to use. The first start takes a few minutes. Later ones are quick.</p>
+<div class="scroll"><table>
+<tr><th>Platform</th><th>Command</th><th>Before the first run</th></tr>
+<tr><td>Android</td><td><code>flutter run</code></td><td>On the phone, turn on Developer options and USB debugging</td></tr>
+<tr><td>iPhone, iPad</td><td><code>flutter run</code></td><td>Set your own team in Xcode. See below</td></tr>
+<tr><td>Web</td><td><code>flutter run -d chrome</code></td><td>Nothing</td></tr>
+<tr><td>macOS</td><td><code>flutter run -d macos</code></td><td>Nothing</td></tr>
+<tr><td>Windows</td><td><code>flutter run -d windows</code></td><td>Turn on Developer Mode in Windows settings if Flutter asks</td></tr>
+<tr><td>Linux</td><td><code>flutter run -d linux</code></td><td>Nothing</td></tr>
+</table></div>
+
+<h3>First run on an iPhone</h3>
+<ol>
+  <li>Open <code>ios/Runner.xcworkspace</code> in Xcode. Use the <em>workspace</em>, not the <code>.xcodeproj</code>.</li>
+  <li>Click <strong>Runner</strong> in the left list, then the <strong>Runner</strong> target, then <strong>Signing &amp; Capabilities</strong>.</li>
+  <li>Choose your own <strong>Team</strong> and type your own <strong>Bundle Identifier</strong>.</li>
+  <li>Run <code>flutter run</code> again.</li>
+</ol>
+<div class="note"><strong>Using a free Apple account?</strong> Free accounts can't use Sign in with Apple, which this project asks for. For a test on your own phone, click the bin next to <strong>Sign in with Apple</strong> on that page, and next to <strong>Push Notifications</strong> if it is listed. The iOS simulator needs none of this.</div>
+</section>
+
+<section id="test">
+<h2><img src="assets/icons/star.webp" alt="">Quick test</h2>
+<p>Three quick ways to see that a change works.</p>
+<h4>Check the code and settings</h4>
+<div class="code"><pre><code>flutter analyze
+flutter test</code></pre></div>
+<p><code>flutter analyze</code> should say "No issues found". The tests play levels by themselves, so they take a while. Some tests check the settings the game came with, so one can fail after you change prices or packs. Read its message before you worry.</p>
+<h4>See the ads and shop without any account</h4>
+<p>This opens the game in Chrome with pretend ads and example prices:</p>
+<div class="code"><pre><code>flutter run -d chrome --dart-define=SAMPLE_STORE=true</code></pre></div>
+<div class="note stop"><strong>Only for testing.</strong> Never publish a build made with <code>SAMPLE_STORE</code>. It gives purchases away for free.</div>
+<h4>See every screen at once</h4>
+<div class="code"><pre><code>flutter test tool/screenshots.dart</code></pre></div>
+<p>This saves pictures of every screen on phone, tablet and computer sizes in <code>build/screenshots/</code>. It is the fastest way to check new colours, and a good start for your store page.</p>
+<h4>Test your own keys</h4>
+<ul>
+  <li>AdMob: <a href="#ads-test">test your ads</a></li>
+  <li>In-app purchases: <a href="#shop-test">test a purchase</a></li>
+  <li>Firebase: <a href="#login-test">test the login</a></li>
+</ul>
+</section>
+
+<section id="rename">
+<h2><img src="assets/icons/garage.webp" alt="">Rename the app</h2>
+<p>Your game needs two names of its own: the <strong>app name</strong> players see, and the <strong>package id</strong> the stores use. You change them by hand in the files below. In the examples, the new name is <code>Block Garage</code> and the new id is <code>com.mystudio.blockgarage</code>.</p>
+<div class="note"><strong>Choose the package id with care.</strong> Use small letters, numbers and dots, with at least one dot. You can't change it after your first upload to a store.</div>
+
+<h3>App name</h3>
+<div class="scroll stack"><table>
+<tr><th>File</th><th>Change this</th></tr>
+<tr><td><code>assets/brand/brand.json</code></td><td><code>"name"</code> under <code>app</code>. This is the name inside the game</td></tr>
+<tr><td><code>android/app/src/main/AndroidManifest.xml</code></td><td><code>android:label="Pixel Paint Crew"</code></td></tr>
+<tr><td><code>ios/Runner/Info.plist</code></td><td>The text under <code>CFBundleDisplayName</code></td></tr>
+<tr><td><code>web/index.html</code></td><td><code>&lt;title&gt;</code>, <code>description</code> and <code>apple-mobile-web-app-title</code></td></tr>
+<tr><td><code>web/manifest.json</code></td><td><code>name</code>, <code>short_name</code> and <code>description</code></td></tr>
+<tr><td><code>macos/Runner/Configs/AppInfo.xcconfig</code></td><td><code>PRODUCT_NAME</code> and <code>PRODUCT_COPYRIGHT</code></td></tr>
+<tr><td><code>windows/runner/main.cpp</code></td><td>The window title in <code>window.Create(L"pixel_paint_crew"</code></td></tr>
+<tr><td><code>windows/runner/Runner.rc</code></td><td><code>CompanyName</code>, <code>FileDescription</code>, <code>ProductName</code> and <code>LegalCopyright</code></td></tr>
+<tr><td><code>windows/CMakeLists.txt</code></td><td><code>BINARY_NAME</code>, the name of the .exe file. No spaces</td></tr>
+<tr><td><code>linux/runner/my_application.cc</code></td><td>The window title, in two places</td></tr>
+<tr><td><code>linux/CMakeLists.txt</code></td><td><code>BINARY_NAME</code>. No spaces</td></tr>
+</table></div>
+<p>Skip the rows for platforms you don't publish on. If you change <code>BINARY_NAME</code> on Windows, change <code>InternalName</code> and <code>OriginalFilename</code> in <code>Runner.rc</code> to match.</p>
+<div class="note"><strong>Leave <code>name: pixel_paint_crew</code> in pubspec.yaml alone.</strong> Players never see it, and the tools and tests use it to find the code.</div>
+
+<h3>Package id</h3>
+<h4>Android</h4>
+<ol>
+  <li>In <code>android/app/build.gradle.kts</code>, change <strong>both</strong> <code>namespace</code> and <code>applicationId</code>:
+<div class="code"><pre><code>namespace = "com.mystudio.blockgarage"
+applicationId = "com.mystudio.blockgarage"</code></pre></div></li>
+  <li>Move <code>MainActivity.kt</code> into folders that match the new id:
+<div class="code"><pre><code>from  android/app/src/main/kotlin/wrteam/games/pixelpaintcrew/MainActivity.kt
+to    android/app/src/main/kotlin/com/mystudio/blockgarage/MainActivity.kt</code></pre></div></li>
+  <li>Change the first line of that file:
+<div class="code"><pre><code>package com.mystudio.blockgarage</code></pre></div></li>
+  <li>Delete the old, empty <code>wrteam</code> folder.</li>
+</ol>
+<h4>iOS</h4>
+<p>In <code>ios/Runner.xcodeproj/project.pbxproj</code>, replace every <code>wrteam.games.pixelpaintcrew</code> with your id. There are six, and three end in <code>.RunnerTests</code>: keep that ending. Then choose your own team in Xcode, as in <a href="#run">Run the game</a>.</p>
+<h4>macOS</h4>
+<p>Change <code>PRODUCT_BUNDLE_IDENTIFIER</code> in <code>macos/Runner/Configs/AppInfo.xcconfig</code>, and the three <code>.RunnerTests</code> ids in <code>macos/Runner.xcodeproj/project.pbxproj</code>.</p>
+<h4>Linux</h4>
+<p>Change <code>APPLICATION_ID</code> in <code>linux/CMakeLists.txt</code>.</p>
+<h4>Finish</h4>
+<div class="code"><pre><code>flutter clean
+flutter pub get
+flutter run</code></pre></div>
+<p>To be sure nothing is left, search the whole project for <code>wrteam.games.pixelpaintcrew</code>. It should find nothing.</p>
+
+<h3>The opening animation</h3>
+<p>The game opens with a short WRTeam Games animation. To turn it off, set this in <code>brand.json</code>:</p>
+<div class="code"><pre><code>"studioIntro": { "enabled": false }</code></pre></div>
+
+<h3>Version number</h3>
+<p>Change it in <code>pubspec.yaml</code>. The part before the plus is what players see. The number after it must go up with every upload to a store.</p>
+<div class="code"><pre><code>version: 1.0.0+1</code></pre></div>
+</section>
+
+<section id="logo">
+<h2><img src="assets/img/icon.webp" alt="">Logo, icon and colours</h2>
+<h3>Logo</h3>
+<p>The logo on the home screen is <code>assets/brand/logo.webp</code>. The game shows it only while the name in <code>assets/brand/logo.json</code> is the same as your app name. If they differ, the game writes your name in the headline font instead. So after a rename you already have a clean title, even before you make a logo.</p>
+<h4>Use your own picture</h4>
+<ol>
+  <li>Make a picture with a see-through background, about 1450 x 860 pixels.</li>
+  <li>Save it as <code>assets/brand/logo.webp</code>. For a PNG, save it as <code>logo.png</code> and delete <code>logo.webp</code>, because the .webp is used first.</li>
+  <li>In <code>assets/brand/logo.json</code>, set <code>name</code> to <strong>exactly</strong> the app name in <code>brand.json</code>:
+<div class="code"><pre><code>{"name": "Block Garage", "ink": "#1B2530"}</code></pre></div></li>
+</ol>
+<h4>Or build a 3D one with Blender</h4>
+<p>With Blender 5 installed, change the name in <code>brand.json</code>, then run the command below. It needs macOS or Linux, and Python 3 with Pillow and numpy. The first word becomes paint blocks, the second glossy paint, and the rest sits on a yellow plate. The command also renders all other art again, so it takes a long time.</p>
+<div class="code"><pre><code>bash tool/blender/render_all.sh</code></pre></div>
+<p>If Blender isn't in the Mac Applications folder, put its path first: <code>BLENDER=/path/to/blender bash tool/blender/render_all.sh</code>.</p>
+
+<h3>App icon</h3>
+<p>Three pictures in <code>library/icon/</code> make every icon. Each is 1024 x 1024 pixels.</p>
+<div class="shots three">
+  <figure><img src="assets/img/icon.webp" width="256" height="256" alt="Full icon"><figcaption><b>icon.png</b>The full icon, for iOS, web and computers</figcaption></figure>
+  <figure><img src="assets/img/icon-front.webp" width="256" height="256" alt="Front layer"><figcaption><b>android_foreground.png</b>See-through front. Keep the art near the middle</figcaption></figure>
+  <figure><img src="assets/img/icon-back.webp" width="256" height="256" alt="Back layer"><figcaption><b>android_background.png</b>The layer behind it</figcaption></figure>
+</div>
+<ol>
+  <li>Replace those three files with your own. Or redraw the paint car in your brand colours:
+<div class="code"><pre><code>flutter test tool/draw_brand_art.dart</code></pre></div></li>
+  <li>Copy the icon to Android, iOS, macOS, web and Windows in all sizes:
+<div class="code"><pre><code>python3 tool/apply_icons.py</code></pre></div></li>
+</ol>
+<p>On Windows, type <code>python</code> instead of <code>python3</code>. If the phone still shows the old icon, delete the app and install it again.</p>
+
+<h3>Colours</h3>
+<p>All colours are under <code>theme</code> in <code>brand.json</code>, written like <code>"#F2452D"</code>.</p>
+<div class="scroll"><table>
+<tr><th>Setting</th><th>Now</th><th>Where you see it</th></tr>
+<tr><td><code>primary</code></td><td><span class="swatch" style="background:#F2452D"></span>#F2452D</td><td>Main buttons</td></tr>
+<tr><td><code>accent</code></td><td><span class="swatch" style="background:#FFC61A"></span>#FFC61A</td><td>Highlights and yellow signs</td></tr>
+<tr><td><code>secondary</code></td><td><span class="swatch" style="background:#0F7C8A"></span>#0F7C8A</td><td>Second buttons, and the back of the app icon</td></tr>
+<tr><td><code>backgroundTop</code>, <code>backgroundBottom</code></td><td><span class="swatch" style="background:#1C8591"></span><span class="swatch" style="background:#0B4A55"></span></td><td>Menu background, top and bottom</td></tr>
+<tr><td><code>board</code>, <code>boardCell</code></td><td><span class="swatch" style="background:#28343F"></span><span class="swatch" style="background:#44535F"></span></td><td>The picture board and its empty cells</td></tr>
+<tr><td><code>road</code>, <code>roadEdge</code></td><td><span class="swatch" style="background:#50565E"></span><span class="swatch" style="background:#FFF3DC"></span></td><td>The road and its edge</td></tr>
+<tr><td><code>panel</code></td><td><span class="swatch" style="background:#FFF4DE"></span>#FFF4DE</td><td>Cards and pop-ups</td></tr>
+<tr><td><code>ink</code></td><td><span class="swatch" style="background:#1B2530"></span>#1B2530</td><td>Text and outlines. Keep it dark</td></tr>
+<tr><td><code>ground</code></td><td><span class="swatch" style="background:#78BE3C"></span>#78BE3C</td><td>Grass</td></tr>
+<tr><td><code>sky</code>, <code>skyLow</code></td><td><span class="swatch" style="background:#38A9E8"></span><span class="swatch" style="background:#FBEFCF"></span></td><td>The sky, high and near the ground</td></tr>
+<tr><td><code>radius</code></td><td>10</td><td>How round the corners are</td></tr>
+</table></div>
+<p>The town, vehicles and menu icons are pictures, so these colours don't change them.</p>
+
+<h3>Fonts</h3>
+<ol>
+  <li>Put your <code>.ttf</code> files in <code>assets/fonts/</code>. Check that their licence allows use in apps.</li>
+  <li>Add them under <code>fonts:</code> in <code>pubspec.yaml</code>, in the same way as the fonts already there.</li>
+  <li>Put the family names in <code>theme.font</code> (normal text) and <code>theme.headFont</code> (headlines).</li>
+</ol>
+<p>The numbers on vehicles always use the BarlowCondensed font, so keep that one.</p>
+
+<h3>Start screen</h3>
+<p>The phone shows black for a moment while the game loads. On Android, change <code>@android:color/black</code> in <code>android/app/src/main/res/values/styles.xml</code> and in <code>values-night/styles.xml</code>. On iOS, open <code>ios/Runner/Base.lproj/LaunchScreen.storyboard</code> in Xcode and change the background colour. For the web, change <code>background_color</code> and <code>theme_color</code> in <code>web/manifest.json</code>. They still have Flutter's default blue.</p>
+</section>
+
+<section id="settings">
+<h2><img src="assets/icons/settings.webp" alt="">All settings</h2>
+<p>Nearly everything lives in one file: <code>assets/brand/brand.json</code>. Open it in your editor, change a value, save, and start the game again.</p>
+<div class="note"><strong>Three rules for this file.</strong> Text goes in "quotes". Numbers, <code>true</code> and <code>false</code> don't. Every line in a list ends with a comma, except the last one. A wrong value stops the game at startup, with a message in the terminal that names the setting.</div>
+
+<h3>Name and look</h3>
+<div class="scroll"><table>
+<tr><th>Setting</th><th>What it does</th></tr>
+<tr><td><code>app.name</code></td><td>The game's name</td></tr>
+<tr><td><code>app.tagline</code></td><td>A short line about the game. It must be there, but no screen shows it yet</td></tr>
+<tr><td><code>app.playText</code></td><td>The words on the big play button</td></tr>
+<tr><td><code>theme</code></td><td>Colours, corners and fonts. See <a href="#logo">Logo, icon and colours</a></td></tr>
+<tr><td><code>studioIntro.enabled</code></td><td>The WRTeam Games opening animation, on or off</td></tr>
+</table></div>
+
+<h3>Levels and map</h3>
+<div class="scroll"><table>
+<tr><th>Setting</th><th>What it does</th></tr>
+<tr><td><code>road</code></td><td><code>loop</code>, <code>bottom</code>, <code>right</code>, <code>left</code> or <code>top</code>. See <a href="#levels">Roads, levels and packs</a></td></tr>
+<tr><td><code>levels.packs</code></td><td>Which packs to use, from 1 to 10</td></tr>
+<tr><td><code>levels.count</code></td><td>How many of those levels to offer. <code>0</code> means all</td></tr>
+<tr><td><code>levels.climb</code></td><td>Puts levels in waves of ten, with a Hard and a Super hard one. <code>false</code> plays the packs in order</td></tr>
+<tr><td><code>levels.shuffle</code></td><td>Mixes the levels, in the same way for every player. This turns the waves off</td></tr>
+<tr><td><code>levels.unlockAll</code></td><td><code>true</code> opens every level from the start</td></tr>
+<tr><td><code>levels.giftEvery</code>, <code>levels.giftCoins</code></td><td>A present on the road map after every so many levels, and its coins. <code>giftEvery: 0</code> turns presents off</td></tr>
+<tr><td><code>map.levelsPerLand</code></td><td>How many levels each land covers</td></tr>
+<tr><td><code>map.lands</code></td><td>The lands on the road map. See below</td></tr>
+<tr><td><code>daily.enabled</code></td><td>The daily picture, taken from all 1,000 levels</td></tr>
+</table></div>
+<p>Each land looks like this. After the last land, the first one comes again.</p>
+<div class="code"><pre><code>{
+  "name": "Green Town",
+  "ground": "#78BE3C",
+  "tree": "tree",
+  "houses": ["house_1", "house_2"],
+  "landmark": "pencil",
+  "weather": "butterflies"
+}</code></pre></div>
+<div class="scroll"><table>
+<tr><th>Part</th><th>You can use</th></tr>
+<tr><td><code>tree</code></td><td><code>tree</code>, <code>tree_autumn</code>, <code>tree_snow</code>, <code>tree_candy</code></td></tr>
+<tr><td><code>houses</code></td><td>One or more of <code>house_1</code>, <code>house_2</code>, <code>house_3</code></td></tr>
+<tr><td><code>landmark</code></td><td><code>pencil</code>, <code>tube</code>, <code>brushes</code>, <code>crayons</code>, <code>bucket</code>, <code>blocks</code></td></tr>
+<tr><td><code>weather</code></td><td><code>butterflies</code>, <code>leaves</code>, <code>snow</code>, <code>bubbles</code>, <code>none</code></td></tr>
+</table></div>
+
+<h3>Garage and profiles</h3>
+<div class="scroll"><table>
+<tr><th>Setting</th><th>What it does</th></tr>
+<tr><td><code>garage.enabled</code></td><td>The whole garage, on or off</td></tr>
+<tr><td><code>garage.colours</code></td><td>Only the Colours tab, on or off</td></tr>
+<tr><td><code>skins</code></td><td>The vehicle crews: id, name and price in coins. The first must cost 0</td></tr>
+<tr><td><code>paints</code></td><td>Colour sets: three colours for the car, truck and cannon, a price, and <code>trim</code> for wheel caps and outlines. The first must cost 0</td></tr>
+<tr><td><code>profiles.enabled</code></td><td>Player names, pictures and the Profile page, on or off. The Google and Apple login is on that page too</td></tr>
+<tr><td><code>profiles.pictures</code></td><td>See <a href="#pictures">Profile pictures</a></td></tr>
+</table></div>
+<div class="shots two">
+  <figure><img src="assets/img/garage.webp" width="480" height="974" loading="lazy" alt="Crews tab"><figcaption><b>skins</b></figcaption></figure>
+  <figure><img src="assets/img/colours.webp" width="480" height="974" loading="lazy" alt="Colours tab"><figcaption><b>paints</b></figcaption></figure>
+</div>
+
+<h3>Coins</h3>
+<div class="scroll"><table>
+<tr><th>Setting in <code>economy</code></th><th>Coins for</th></tr>
+<tr><td><code>startCoins</code></td><td>A new player</td></tr>
+<tr><td><code>winCoins</code></td><td>Winning a level the first time. Hard levels pay 1.5 times, Super hard levels double</td></tr>
+<tr><td><code>starCoins</code></td><td>Each star, on top of <code>winCoins</code></td></tr>
+<tr><td><code>replayCoins</code></td><td>Winning a level again</td></tr>
+<tr><td><code>dailyCoins</code></td><td>The daily picture</td></tr>
+<tr><td><code>comboCoins</code>, <code>goldBlockCoins</code></td><td>Combos and gold blocks</td></tr>
+<tr><td><code>questCoins</code></td><td>Easy, medium and hard daily quests</td></tr>
+</table></div>
+<p>After changing prices or rewards, see how much a casual player would earn:</p>
+<div class="code"><pre><code>flutter test tool/coins.dart</code></pre></div>
+
+<h3 id="lifelines">Lifelines</h3>
+<p>A lifeline helps a player who is stuck. <strong>Tow</strong> sends a parked vehicle back to a lane. <strong>Crane</strong> sends any vehicle in the lanes. <strong>Bay</strong> adds a parking space. You decide what each costs, under <code>economy.lifelines</code>:</p>
+<div class="code"><pre><code>"tow":   { "coins": 60,  "pay": ["coins", "coins", "ad"] },
+"crane": { "coins": 80,  "pay": ["coins", "coins", "ad"] },
+"bay":   { "coins": 150, "pay": ["coins"] },
+"freeAtStart": 0</code></pre></div>
+<p><code>pay</code> lists the cost of the first use in a level, then the second, and so on. The last entry goes for every use after that.</p>
+<div class="scroll"><table>
+<tr><th>To get this</th><th>Write</th></tr>
+<tr><td>Always coins</td><td><code>["coins"]</code></td></tr>
+<tr><td>Always an ad</td><td><code>["ad"]</code></td></tr>
+<tr><td>First one free in every level, then coins</td><td><code>["free", "coins"]</code></td></tr>
+<tr><td>Two free, then coins once, then ads</td><td><code>["free", "free", "coins", "ad"]</code></td></tr>
+<tr><td>Coins once, then ads</td><td><code>["coins", "ad"]</code></td></tr>
+</table></div>
+<p>To give every new player some to keep, set <code>freeAtStart</code>. With <code>3</code>, they get three of each. Free ones are used before anything is paid. Bay works once per level. Where ads can't play, <code>ad</code> costs coins instead.</p>
+
+<div class="shots two">
+  <figure><img src="assets/img/jam.webp" width="480" height="1039" loading="lazy" alt="Jammed pop-up offering an extra space for 150 coins"><figcaption><b>Jammed</b>Add a space costs what you set for Bay</figcaption></figure>
+  <figure><img src="assets/img/quests.webp" width="480" height="974" loading="lazy" alt="Daily quests pop-up"><figcaption><b>Daily quests</b>Finishing all three gives a free lifeline</figcaption></figure>
+</div>
+
+<h3>How it plays</h3>
+<div class="scroll"><table>
+<tr><th>Setting in <code>gameplay</code></th><th>What it does</th></tr>
+<tr><td><code>maxOnRoad</code></td><td>How many vehicles fit on the road at once</td></tr>
+<tr><td><code>secondsPerTrip</code></td><td>Seconds a vehicle takes to drive the road</td></tr>
+<tr><td><code>classFrom</code></td><td>How many blocks turn a car into a truck, then into a cannon. <code>[18, 34]</code> means a truck from 18 and a cannon from 34</td></tr>
+<tr><td><code>extraParking</code></td><td>Extra parking spaces in every level. More makes the whole game easier</td></tr>
+<tr><td><code>graphics</code></td><td><code>auto</code> gives slow devices lighter graphics. <code>full</code> or <code>light</code> fixes it for everyone</td></tr>
+<tr><td><code>speeds</code></td><td>Steps of the speed button after 1x, for <code>everyone</code> and for <code>premium</code> players. Above 1 and up to 3</td></tr>
+<tr><td><code>extras</code></td><td>Switches for <code>combos</code>, <code>goldBlocks</code>, <code>mysteryVehicles</code>, <code>boosters</code>, <code>speedButton</code> and <code>dailyQuests</code></td></tr>
+</table></div>
+<p>The first three have two values: <code>loop</code> for the loop road, and <code>line</code> for the four straight roads. A premium player is anyone who bought No more ads or the Premium crew pass.</p>
+
+<h3>Settings with their own part in this guide</h3>
+<ul>
+  <li><code>ads</code>: <a href="#ads">Ads with AdMob</a></li>
+  <li><code>shop</code>: <a href="#shop">In-app purchases</a></li>
+  <li><code>review</code>: <a href="#reviews">Store reviews</a></li>
+  <li><code>account</code>: <a href="#games">Play Games and Game Center</a></li>
+  <li><code>online</code>: <a href="#online">Online-only play</a></li>
+</ul>
+</section>
+
+<section id="levels">
+<h2><img src="assets/icons/levels.webp" alt="">Roads, levels and packs</h2>
+<h3>Choose a road</h3>
+<p>The road changes how the whole game feels, so it is a good way to make your game different from others. Set <code>"road"</code> in <code>brand.json</code>. Every level works on every road. Players never see this choice.</p>
+<div class="shots">
+  <figure><img src="assets/img/road-loop.webp" width="480" height="1039" loading="lazy" alt="Loop road"><figcaption><b>loop</b>All the way round</figcaption></figure>
+  <figure><img src="assets/img/road-bottom.webp" width="480" height="1039" loading="lazy" alt="Bottom road"><figcaption><b>bottom</b>Under the picture</figcaption></figure>
+  <figure><img src="assets/img/road-right.webp" width="480" height="1039" loading="lazy" alt="Right road"><figcaption><b>right</b>On the right side</figcaption></figure>
+  <figure><img src="assets/img/road-left.webp" width="480" height="853" loading="lazy" alt="Left road"><figcaption><b>left</b>On the left side</figcaption></figure>
+  <figure><img src="assets/img/road-top.webp" width="480" height="691" loading="lazy" alt="Top road, on a tablet"><figcaption><b>top</b>Above the picture, here on a tablet</figcaption></figure>
+</div>
+<div class="note"><strong>Pick the road before you publish.</strong> Each road has its own vehicles and difficulty for every level, so changing it later changes levels your players already know.</div>
+
+<h3>Choose packs</h3>
+<p>There are ten packs of 100 levels, from 1 (easiest) to 10 (hardest). The pictures grow as you go.</p>
+<figure><img src="assets/img/packs.webp" width="1024" height="470" loading="lazy" alt="One picture from each of the ten packs, from 16 by 16 to 32 by 32 blocks"></figure>
+<p>For a small first release with 300 levels, and more in later updates:</p>
+<div class="code"><pre><code>"levels": {
+  "packs": [1, 2, 3],
+  "count": 0,
+  ...
+}</code></pre></div>
+<p>With <code>climb</code> on, levels are sorted again whenever you add packs. Finished pictures stay finished, but they can move to another place on the map.</p>
+
+<h3>Add your own pictures</h3>
+<p>All pictures are in <code>library/pictures.json</code>. Each one is a small grid of numbers:</p>
+<div class="code"><pre><code>{
+  "pack": 1,
+  "id": "mine/flag",
+  "name": "Flag",
+  "category": "objects",
+  "size": 16,
+  "palette": ["#7A4A2B", "#E5352B"],
+  "rows": [
+    "................",
+    "..011111111111..",
+    "..011111111111..",
+    "..011111111111..",
+    "..011111111111..",
+    "..011111111111..",
+    "..011111111111..",
+    "..0.............",
+    "..0.............",
+    "..0.............",
+    "..0.............",
+    "..0.............",
+    "..0.............",
+    "..0.............",
+    "..0.............",
+    "................"
+  ],
+  "source": "My own work",
+  "licence": "Own"
+}</code></pre></div>
+<ul>
+  <li><code>rows</code> must have <code>size</code> lines of <code>size</code> characters. A dot is empty. <code>0</code> is the first colour in <code>palette</code>, <code>1</code> the second, and so on.</li>
+  <li>Use colours that are easy to tell apart. The levels in the game use up to six.</li>
+  <li>Every <code>id</code> must be different.</li>
+  <li><strong>Keep exactly 100 pictures in each pack.</strong> Replace a picture instead of adding one, because the daily picture counts on 100.</li>
+</ul>
+<p>Then build the pack you changed, here pack 1:</p>
+<div class="code"><pre><code>dart run tool/build_levels.dart 1</code></pre></div>
+<p>The tool works out the vehicles for all five roads and checks that every level can be won. This can take a few minutes. Without a number it goes through all ten packs. Pictures you didn't change are kept.</p>
+<p>To jump straight to one level on your phone, without touching the saved progress:</p>
+<div class="code"><pre><code>flutter run -t tool/level.dart --dart-define=LEVEL=100</code></pre></div>
+</section>
+
+<section id="vehicles">
+<h2><img src="assets/icons/garage.webp" alt="">Vehicles</h2>
+<h3>Change names and prices</h3>
+<p>Edit <code>skins</code> in <code>brand.json</code>. To remove a crew, delete its line. The first crew in the list is the one new players drive, and it must be free.</p>
+<div class="code"><pre><code>"skins": [
+  { "id": "city",   "name": "City crew", "coins": 0 },
+  { "id": "racers", "name": "Race team", "coins": 400 }
+]</code></pre></div>
+<p>The crews in the download are <code>city</code>, <code>racers</code>, <code>rescue</code>, <code>builders</code>, <code>farm</code>, <code>treats</code>, <code>wild</code> and <code>space</code>.</p>
+
+<h3>Add your own crew</h3>
+<ol>
+  <li>Copy the folder <code>assets/skins/city/</code> to <code>assets/skins/my_crew/</code>.</li>
+  <li>Replace the pictures and keep the file names. They are called <code>car_</code>, <code>truck_</code> and <code>cannon_</code>, then the view, then the layer, such as <code>car_top_base.webp</code>. Pictures are square, in .webp or .png. If you use .png, delete the .webp with the same name.</li>
+  <li>In <code>pubspec.yaml</code>, add the folder under <code>assets:</code>
+<div class="code"><pre><code>    - assets/skins/my_crew/</code></pre></div></li>
+  <li>In <code>brand.json</code>, add the crew to <code>skins</code>:
+<div class="code"><pre><code>{ "id": "my_crew", "name": "My crew", "coins": 500 }</code></pre></div></li>
+</ol>
+<h4>The five views</h4>
+<figure><img src="assets/img/views.webp" width="1250" height="284" loading="lazy" alt="The car from the views top, gun, parked, hero and front"><figcaption><code>top</code> and <code>gun</code> are used on the road, <code>parked</code> in the lanes, <code>hero</code> and <code>front</code> in menus.</figcaption></figure>
+<h4>The layers</h4>
+<figure><img src="assets/img/layers.webp" width="1260" height="244" loading="lazy" alt="Shadow, base, paint, accent and gloss layers, and the finished car"></figure>
+<ul>
+  <li><code>base</code> keeps its own colours.</li>
+  <li><code>paint</code> is light grey. The game tints it with the level's colour.</li>
+  <li><code>accent</code> is grey too. It takes the trim colour from <code>paints</code>.</li>
+  <li><code>gloss</code> is the shine on top.</li>
+  <li><code>shadow</code> is needed for <code>hero</code> and <code>front</code> only.</li>
+</ul>
+<p>Every file must be there. If a layer has nothing to show, use an empty, see-through picture.</p>
+<p><code>skin.json</code> in the same folder says where the cannon turns (<code>pivot</code>), how wide the number plate is (<code>plate</code>) and where its centre sits (<code>number</code>). In <code>number</code>, <code>0</code> is the left or top edge of the picture and <code>1</code> the right or bottom.</p>
+<h4>With Blender</h4>
+<p>If you make 3D models, add yours to <code>MODELS</code> and its cannon to <code>GUNS</code> in <code>tool/blender/crew.py</code>, add the crew to the list in <code>tool/blender/render_all.sh</code>, then run that script. It needs Blender 5 and some Python knowledge.</p>
+</section>
+
+<section id="pictures">
+<h2><img src="assets/icons/crown.webp" alt="">Profile pictures</h2>
+<p>The download has 25 characters in four looks each. The number is the look, from left to right: <code>cat_1</code>, <code>cat_2</code>, <code>cat_3</code>, <code>cat_4</code>.</p>
+<figure><img src="assets/img/profiles.webp" width="1442" height="874" loading="lazy" alt="All 100 profile pictures with their names"></figure>
+<p>List the ones you want in <code>profiles.pictures</code>, in the order players see them. The game shows three in a row on a phone.</p>
+<div class="code"><pre><code>{ "id": "person_1" },
+{ "id": "cat_1",   "level": 3 },
+{ "id": "fox_1",   "coins": 200 },
+{ "id": "racer_1", "crew": "racers" }</code></pre></div>
+<ul>
+  <li>Nothing after the id: free. The first picture must be free.</li>
+  <li><code>level</code>: opens after painting that many pictures.</li>
+  <li><code>coins</code>: the price.</li>
+  <li><code>crew</code>: comes free with that vehicle crew.</li>
+</ul>
+<p>To use your own art, replace the files in <code>assets/profiles/</code> and keep their names. They are 256 x 256 pixels.</p>
+</section>
+
+<section id="sounds">
+<h2><img src="assets/icons/star.webp" alt="">Sounds and music</h2>
+<p>All sounds are in <code>assets/audio/</code>. To change one, replace the file and <strong>keep its name and type</strong>.</p>
+<div class="scroll"><table>
+<tr><th>File</th><th>When it plays</th></tr>
+<tr><td><code>music_menu.ogg</code>, <code>music_game.ogg</code></td><td>Music in the menus and in levels. It repeats, so use a loop without a gap</td></tr>
+<tr><td><code>pop.wav</code></td><td>A block is painted. It plays very often, so keep it short and soft</td></tr>
+<tr><td><code>launch.wav</code>, <code>park.wav</code>, <code>done.wav</code></td><td>A vehicle leaves, parks, or runs out of paint</td></tr>
+<tr><td><code>honk.wav</code>, <code>whoosh.wav</code></td><td>Horns and quick movement</td></tr>
+<tr><td><code>tap.wav</code>, <code>no.wav</code></td><td>Buttons, and taps that aren't allowed</td></tr>
+<tr><td><code>coin.wav</code>, <code>star.wav</code>, <code>unlock.wav</code></td><td>Rewards</td></tr>
+<tr><td><code>win.wav</code>, <code>lose.wav</code></td><td>The end of a level</td></tr>
+</table></div>
+<p>Only use sounds you have the rights to. The sounds in the download were made for this game by <code>tool/make_audio.py</code>, without samples.</p>
+</section>
+
+<section id="ads">
+<h2><img src="assets/icons/video.webp" alt="">Ads with AdMob</h2>
+<p>Ads work on Android and iOS. The project comes with <strong>Google's test ids</strong>, so you see test ads straight away. Replace them all before you publish, or you earn nothing.</p>
+<div class="scroll"><table>
+<tr><th>Ad</th><th>Where players see it</th></tr>
+<tr><td>Banner</td><td>Along the bottom of the menus, never in a level</td></tr>
+<tr><td>Full-screen</td><td>After a win, within the limits you set</td></tr>
+<tr><td>Rewarded</td><td>Only when the player chooses: free coins, double coins, lifelines, and trying a crew or colour</td></tr>
+</table></div>
+
+<h3>1. Create your ids</h3>
+<ol>
+  <li>Sign in to <a href="https://admob.google.com">AdMob</a> and add an app for Android and another for iOS. If your game isn't in the store yet, say so. You can link it later.</li>
+  <li>In each app, create three ad units: <strong>Banner</strong>, <strong>Interstitial</strong> and <strong>Rewarded</strong>. Use Rewarded, not Rewarded interstitial.</li>
+</ol>
+<p>You now have two <strong>app ids</strong> (with a <code>~</code>) and six <strong>ad unit ids</strong> (with a <code>/</code>).</p>
+
+<h3>2. Put each id in its place</h3>
+<div class="wires">
+  <div><span>Android app id<br>ca-app-pub-...~...</span><i></i><span><code>android/app/src/main/AndroidManifest.xml</code><br>the value of <code>com.google.android.gms.ads.APPLICATION_ID</code></span></div>
+  <div><span>iOS app id<br>ca-app-pub-...~...</span><i></i><span><code>ios/Runner/Info.plist</code><br>the text under <code>GADApplicationIdentifier</code></span></div>
+  <div><span>Six ad unit ids<br>ca-app-pub-.../...</span><i></i><span><code>assets/brand/brand.json</code><br><code>ads.android</code> and <code>ads.ios</code>: <code>rewarded</code>, <code>interstitial</code>, <code>banner</code></span></div>
+</div>
+<div class="note stop"><strong>Don't mix them up.</strong> With a missing or badly written app id, the app closes as soon as it opens.</div>
+
+<h3>3. Set up the consent messages</h3>
+<p>In AdMob, open <strong>Privacy &amp; messaging</strong> and create a message for European regulations, and for US states if you need it. The game shows it by itself where the law asks for it. Players there also get an "Ad privacy choices" button in Settings.</p>
+<h4>iOS tracking permission (optional)</h4>
+<p>If you also create an <strong>IDFA</strong> message in AdMob, add this to <code>ios/Runner/Info.plist</code>, inside the first <code>&lt;dict&gt;</code>. The project doesn't have it yet.</p>
+<div class="code"><pre><code>&lt;key&gt;NSUserTrackingUsageDescription&lt;/key&gt;
+&lt;string&gt;This identifier will be used to deliver personalized ads to you.&lt;/string&gt;</code></pre></div>
+<p>Then follow <a href="https://developers.google.com/admob/ios/privacy/idfa">Google's IDFA guide</a>.</p>
+<h4>iOS ad networks</h4>
+<p><code>Info.plist</code> has a list called <code>SKAdNetworkItems</code> with only Google's own entry. Replace it with the full list from <a href="https://developers.google.com/admob/ios/3p-skadnetworks">Google's page</a>, so other buyers' ads can be counted.</p>
+
+<h3>4. Choose how often ads appear</h3>
+<div class="scroll"><table>
+<tr><th>Setting in <code>ads</code></th><th>What it does</th></tr>
+<tr><td><code>enabled</code></td><td><code>false</code> turns every ad off</td></tr>
+<tr><td><code>banner</code></td><td>Banners, on or off</td></tr>
+<tr><td><code>interstitialFromLevel</code></td><td>No full-screen ads before this level</td></tr>
+<tr><td><code>interstitialEveryWins</code></td><td>At most one full-screen ad per this many wins</td></tr>
+<tr><td><code>interstitialMinSeconds</code></td><td>At least this many seconds between two ads</td></tr>
+<tr><td><code>adCoins</code>, <code>adCoinsPerDay</code></td><td>Coins for a "Free coins" ad, and how many a player can watch per day</td></tr>
+</table></div>
+<p>Players who bought No more ads or the Premium crew pass see no banners or full-screen ads. They can still choose rewarded ads.</p>
+
+<h3 id="ads-test">5. Test your ads</h3>
+<ol>
+  <li>In AdMob, open Settings, then <strong>Test devices</strong>, and add your phone. Never tap your own live ads: AdMob can close your account for it.</li>
+  <li>Run the game on that phone. A banner marked as a test ad should appear on the home screen.</li>
+  <li>Open the Shop and tap <strong>Free coins</strong>.</li>
+</ol>
+<p>New ad units can take an hour or longer before they show anything. If there is no ad, the terminal says why, in a line that starts with <code>Banner:</code>, <code>Rewarded:</code> or <code>Interstitial:</code>.</p>
+<p>AdMob also asks for a file called <code>app-ads.txt</code> on your own website. AdMob shows its content under Apps, then <strong>app-ads.txt</strong>.</p>
+<div class="note"><strong>Is your game for children?</strong> The game doesn't mark its ad requests as child-directed. If you choose an audience that includes children in Google Play or the App Store, stricter ad rules apply, and a developer must adjust the ads first.</div>
+</section>
+
+<section id="shop">
+<h2><img src="assets/icons/shop.webp" alt="">In-app purchases</h2>
+<p>The shop sells five products. You create the same five in each store. The price comes from the store, so you never write it in the game.</p>
+<div class="scroll keep"><table>
+<tr><th>Product id</th><th>What the player gets</th><th>Google Play</th><th>App Store type</th></tr>
+<tr><td><code>coins_small</code></td><td>800 coins</td><td>One-time product</td><td>Consumable</td></tr>
+<tr><td><code>coins_medium</code></td><td>2,500 coins</td><td>One-time product</td><td>Consumable</td></tr>
+<tr><td><code>coins_large</code></td><td>8,000 coins</td><td>One-time product</td><td>Consumable</td></tr>
+<tr><td><code>remove_ads</code></td><td>No banners or full-screen ads</td><td>One-time product</td><td>Non-Consumable</td></tr>
+<tr><td><code>premium</code></td><td>All crews, all colours, no ads, 2,000 coins</td><td>One-time product</td><td>Non-Consumable</td></tr>
+</table></div>
+<div class="shots two">
+  <figure><img src="assets/img/shop.webp" width="480" height="974" loading="lazy" alt="The shop with example prices"><figcaption>The shop, with example prices</figcaption></figure>
+</div>
+<div class="note"><strong>Type the ids exactly.</strong> A product id can't be changed or used again in the same app, even after you delete it. If you want other ids, change them in <code>shop.products</code> in <code>brand.json</code> too.</div>
+
+<h3>Google Play</h3>
+<ol>
+  <li>Set up your payments profile in Play Console, so you can sell.</li>
+  <li>Upload a signed build to <strong>Internal testing</strong> first. See <a href="#android">Android release</a>. Until then, Play Console may not let you create products.</li>
+  <li>Open <strong>Monetize with Play</strong>, <strong>Products</strong>, <strong>One-time products</strong>, and choose <strong>Create product</strong>.</li>
+  <li>Enter the product id, a name, a description and a price. Leave <strong>Multi-quantity</strong> off: the game gives the coins once per purchase.</li>
+  <li>Save, then <strong>Activate</strong>. Repeat for all five.</li>
+</ol>
+
+<h3>App Store</h3>
+<ol>
+  <li>In App Store Connect, open <strong>Business</strong> and accept the <strong>Paid Apps Agreement</strong>, with your bank and tax details. Without it, no products load.</li>
+  <li>Open your app. Under <strong>Monetization</strong>, choose <strong>In-App Purchases</strong> and click <strong>+</strong>.</li>
+  <li>Choose the type from the table above, then enter a reference name and the product id.</li>
+  <li>Add a price, a display name, a description and a screenshot of the shop. Repeat for all five.</li>
+  <li>The first time, add the products to your app version before you send it for review.</li>
+</ol>
+
+<h3>Change what the shop sells</h3>
+<p>Edit <code>shop.products</code> in <code>brand.json</code>:</p>
+<div class="code"><pre><code>{ "id": "coins_small", "name": "Bag of coins", "coins": 800, "badge": "Popular" }</code></pre></div>
+<ul>
+  <li><code>coins</code>: how many coins it gives. Keep it the same as in your store text.</li>
+  <li><code>removeAds</code> and <code>allCrews</code>: set to <code>true</code> to include them. Such a product is bought once and kept. Without them, it is a coin pack that can be bought again.</li>
+  <li><code>badge</code>: a small label. Leave it out for none.</li>
+</ul>
+<p>To sell nothing, set <code>shop.enabled</code> to <code>false</code>.</p>
+
+<h3 id="shop-test">Test a purchase</h3>
+<ul>
+  <li><strong>Android:</strong> add your Google account under <strong>License testing</strong> in Play Console's settings. Join your own internal test and install the game from the Play Store link. Your purchases are then free tests.</li>
+  <li><strong>iOS:</strong> create a <strong>Sandbox</strong> tester in App Store Connect under Users and Access, and run the game on a real iPhone.</li>
+</ul>
+<p>The shop shows only products the store returned. For any that are missing, the terminal says <code>Not in the store yet:</code> with their ids. New products can take a few hours to appear.</p>
+<p>Players find <strong>Restore purchases</strong> in Settings. It gives back No more ads and the crew pass, but not coins, as the stores expect.</p>
+<div class="note"><strong>For developers:</strong> purchases are trusted on the device. If your game grows large, check receipts on your own server before calling <code>deliver</code> in <code>lib/services/store.dart</code>.</div>
+</section>
+
+<section id="reviews">
+<h2><img src="assets/icons/star.webp" alt="">Store reviews</h2>
+<p>On Android and iOS, the game opens the store's own rating sheet after a win. It asks once the player has painted as many pictures as you list, and never right after an ad.</p>
+<div class="code"><pre><code>"review": {
+  "enabled": true,
+  "afterPictures": [12, 40, 90]
+}</code></pre></div>
+<p>Google and Apple decide if the sheet really appears, and they limit how often. It works only in a copy installed from the store. To try it on Android, use internal testing.</p>
+</section>
+
+<section id="games">
+<h2><img src="assets/icons/levels.webp" alt="">Play Games and Game Center</h2>
+<p>With this on, players' progress is saved in <strong>Google Play Games</strong> on Android and in <strong>Game Center with iCloud</strong> on iOS. It is off until you set it up. The game uses it for sign-in and saves only. It has no leaderboards or achievements.</p>
+<h3>Android</h3>
+<ol>
+  <li>In Play Console, open your app, then <strong>Grow users</strong>, <strong>Play Games Services</strong>, <strong>Setup and management</strong>, <strong>Configuration</strong>. Create a game project.</li>
+  <li>Under <strong>Edit properties</strong>, turn on <strong>Saved Games</strong>.</li>
+  <li>Set up the consent screen when the page asks for it, and publish it.</li>
+  <li>Under <strong>Credentials</strong>, add an <strong>Android</strong> credential with your package id and a SHA-1 fingerprint. Make one credential for each key you use:
+    <ul>
+      <li>the <strong>app signing key</strong>, from the App signing page in Play Console. Players need this one</li>
+      <li>your upload key, to test your own release builds:
+<div class="code"><pre><code>keytool -list -v -keystore android/app/upload-keystore.jks -alias upload</code></pre></div></li>
+    </ul></li>
+  <li>Copy the <strong>Project ID</strong>, a long number under your game's name on the Configuration page, into <code>android/app/src/main/res/values/games.xml</code>:
+<div class="code"><pre><code>&lt;string name="game_services_project_id" translatable="false"&gt;123456789012&lt;/string&gt;</code></pre></div></li>
+  <li>Add yourself under <strong>Testers</strong>. Before your release, publish the Play Games settings too.</li>
+</ol>
+<h3>iOS</h3>
+<ol>
+  <li>Open <code>ios/Runner.xcworkspace</code> in Xcode. Under <strong>Signing &amp; Capabilities</strong>, click <strong>+ Capability</strong> and add <strong>Game Center</strong>.</li>
+  <li>Add <strong>iCloud</strong>, tick <strong>iCloud Documents</strong> and add a container.</li>
+  <li>In App Store Connect, turn on <strong>Game Center</strong> for your app version.</li>
+</ol>
+<h3>Turn it on</h3>
+<div class="code"><pre><code>"account": { "gameServices": true }</code></pre></div>
+<p>When a player signs in, the save on the phone and the one in the cloud are joined. The best stars, everything bought and the larger number of coins are kept.</p>
+</section>
+
+<section id="login">
+<h2><img src="assets/icons/lock.webp" alt="">Google and Apple login</h2>
+<p>This is optional. Players sign in with <strong>Google</strong> on web, macOS, Windows and Linux, and with <strong>Apple</strong> on iOS. Their progress is kept in <strong>your own Firebase project</strong> and follows them to those devices. On Android, use <a href="#games">Play Games</a> instead: it has its own save.</p>
+<p>Without the settings file below, no login shows and the game works as normal. You don't need <code>google-services.json</code> or <code>GoogleService-Info.plist</code>.</p>
+<div class="shots two"><figure><img src="assets/img/profile.webp" width="480" height="974" loading="lazy" alt="Profile page with a Sign in with Google button"><figcaption>The login is on the Profile page, so keep <code>profiles.enabled</code> on</figcaption></figure></div>
+
+<h3>Firebase</h3>
+<ol>
+  <li>Create a project in the <a href="https://console.firebase.google.com">Firebase console</a>.</li>
+  <li>In the project settings, add a <strong>Web</strong> app, and an <strong>iOS</strong> app with your bundle id. Skip the download and code steps.</li>
+  <li>Open <strong>Authentication</strong>, then <strong>Sign-in method</strong>, and turn on <strong>Google</strong> and <strong>Apple</strong>.</li>
+  <li>Open <strong>Firestore Database</strong> and create the database. Keep the name <code>(default)</code>.</li>
+  <li>Open its <strong>Rules</strong> tab, replace everything with the text from <code>backend/firestore.rules</code>, and publish. With these rules, each player can reach only their own save.</li>
+  <li>Copy <code>backend/login.example.json</code> to <code>assets/brand/login.json</code>.</li>
+  <li>Fill in <code>apiKey</code> and <code>projectId</code> from your Web app's settings in Firebase.</li>
+</ol>
+<div class="code"><pre><code>{
+  "apiKey": "",
+  "projectId": "",
+  "googleWebClientId": "",
+  "googleDesktopClientId": "",
+  "googleDesktopClientSecret": "",
+  "appleOnIos": true
+}</code></pre></div>
+<p>If you use the Firebase command line, this publishes the rules too:</p>
+<div class="code"><pre><code>cd backend
+firebase deploy --only firestore:rules --project YOUR_PROJECT_ID</code></pre></div>
+
+<h3>Google</h3>
+<p>Open <a href="https://console.cloud.google.com">Google Cloud</a>, choose the same project, then <strong>Google Auth Platform</strong>.</p>
+<div class="wires">
+  <div><span>Clients: the Web client that Firebase made</span><i></i><span><code>googleWebClientId</code></span></div>
+  <div><span>Clients: a new client of the type Desktop app</span><i></i><span><code>googleDesktopClientId</code> and <code>googleDesktopClientSecret</code></span></div>
+</div>
+<ol>
+  <li>In the Web client, add every address your game runs on under <strong>Authorised JavaScript origins</strong>, such as <code>https://play.mystudio.com</code>. For tests on your computer, add <code>http://localhost</code> and <code>http://localhost:5000</code>.</li>
+  <li>Under <strong>Audience</strong>, check that it says <strong>In production</strong>. While it says Testing, only the test users you list can sign in.</li>
+</ol>
+<p>Google doesn't treat a desktop client's secret as private, because it ships inside the app.</p>
+
+<h3>Apple</h3>
+<ol>
+  <li>In your <a href="https://developer.apple.com/account">Apple Developer account</a>, turn on <strong>Sign in with Apple</strong> for your app id. The Xcode project already asks for it.</li>
+  <li>Apple wants the login to end when a player deletes their account. For that, create a Services ID and a Sign in with Apple key, and enter them with your team id in the Apple settings in Firebase. See <a href="https://firebase.google.com/docs/auth/ios/apple">Firebase's guide</a>.</li>
+</ol>
+<p>Don't want Apple login? Set <code>appleOnIos</code> to <code>false</code>, and remove the Sign in with Apple capability in Xcode.</p>
+
+<h3 id="login-test">Test the login</h3>
+<ol>
+  <li>Start the web version on the address you allowed:
+<div class="code"><pre><code>flutter run -d chrome --web-port=5000</code></pre></div></li>
+  <li>Tap your name at the top left, then <strong>Sign in with Google</strong>.</li>
+  <li>The page should say "Everything is saved". In Firebase, open Firestore. You should see a <code>saves</code> collection with one entry.</li>
+</ol>
+<p>Players can sign out or delete their account and cloud save on the same page.</p>
+<div class="note"><strong>Keep login.json to yourself.</strong> Git ignores it, so it won't end up in a shared project. Check it isn't in a zip you send to someone.</div>
+</section>
+
+<section id="online">
+<h2><img src="assets/icons/no_ads.webp" alt="">Online-only play</h2>
+<p>The game works without internet. If you want ads to be able to load at all times, you can require a connection:</p>
+<div class="code"><pre><code>"online": {
+  "required": true,
+  "paidPlayersMayPlayOffline": true
+}</code></pre></div>
+<div class="shots two"><figure><img src="assets/img/offline.webp" width="480" height="1039" loading="lazy" alt="No signal, no paint screen"><figcaption>Players see this without internet. It goes away by itself when the connection is back</figcaption></figure></div>
+<p>With <code>paidPlayersMayPlayOffline</code> on, people who paid to remove ads can still play offline.</p>
+</section>
+
+<section id="privacy">
+<h2><img src="assets/icons/lock.webp" alt="">Privacy policy</h2>
+<p>Both stores ask for a link to your privacy policy. You need to write your own and put it on a public web page. Say what your version really uses:</p>
+<ul>
+  <li>AdMob ads, and the data Google collects for them</li>
+  <li>In-app purchases, handled by Google and Apple</li>
+  <li>Cloud saves, if you turned on Play Games, Game Center or a login: the player's name, account id and game progress, and how to delete them</li>
+</ul>
+<p>Answer the <strong>Data safety</strong> form in Play Console and <strong>App Privacy</strong> in App Store Connect the same way.</p>
+<h3>Add the link inside the game</h3>
+<p>Apple also wants the link <a href="https://developer.apple.com/app-store/review/guidelines/#privacy">inside the app</a>. The game has no setting for this yet, so add a button to the Settings pop-up. Open <code>lib/screens/settings_sheet.dart</code>.</p>
+<ol>
+  <li>At the top, under the line that imports <code>flutter_riverpod</code>, add:
+<div class="code"><pre><code>import 'package:url_launcher/url_launcher.dart';</code></pre></div></li>
+  <li>Find the line with <code>child: const Text('Done')</code>. Above it, add this with your own address:
+<div class="code"><pre><code>        ToyButton(
+          onTap: () => launchUrl(Uri.parse('https://example.com/privacy'), mode: LaunchMode.externalApplication),
+          color: brand.secondary, child: const Text('Privacy policy')),</code></pre></div></li>
+</ol>
+<div class="shots two"><figure><img src="assets/img/settings.webp" width="480" height="974" loading="lazy" alt="Settings pop-up"><figcaption>The Settings pop-up, before you add the button</figcaption></figure></div>
+</section>
+
+<section id="android">
+<h2><img src="assets/icons/gift.webp" alt="">Android release</h2>
+<p>Google Play only accepts apps signed with <strong>your own key</strong>. You make the key once and use it for every update.</p>
+<h3>1. Create your key</h3>
+<p>macOS and Linux:</p>
+<div class="code"><pre><code>keytool -genkey -v -keystore android/app/upload-keystore.jks -storetype JKS -keyalg RSA -keysize 2048 -validity 10000 -alias upload</code></pre></div>
+<p>Windows:</p>
+<div class="code"><pre><code>keytool -genkey -v -keystore android\app\upload-keystore.jks -storetype JKS -keyalg RSA -keysize 2048 -validity 10000 -alias upload</code></pre></div>
+<p>It asks for a password and your name or company. If it asks for a second password for the key, press Enter to use the same one. If the computer can't find <code>keytool</code>, run <code>flutter doctor -v</code> and look for "Java binary at". <code>keytool</code> is in that same folder.</p>
+<h3>2. Tell the project about it</h3>
+<p>Create a file called <code>android/key.properties</code> with your own passwords:</p>
+<div class="code"><pre><code>storePassword=YOUR_PASSWORD
+keyPassword=YOUR_PASSWORD
+keyAlias=upload
+storeFile=upload-keystore.jks</code></pre></div>
+<p><code>storeFile</code> is looked up from the <code>android/app</code> folder.</p>
+<div class="note stop"><strong>Back up both files and the password</strong> in a safe place, and never share them or put them in a public project. If you lose the key, you must ask Google to reset it before you can update your app.</div>
+<h3>3. Build and try it</h3>
+<div class="code"><pre><code>flutter build appbundle</code></pre></div>
+<p>The file to upload is <code>build/app/outputs/bundle/release/app-release.aab</code>. Always try a release build on a real phone first, since some problems only show there:</p>
+<div class="code"><pre><code>flutter run --release</code></pre></div>
+<div class="note"><strong>No key.properties?</strong> The build still works, but with a test key that Google Play refuses.</div>
+<h3>4. Upload it</h3>
+<ol>
+  <li>In <a href="https://play.google.com/console">Play Console</a>, create an app. Choose Game, and Free or Paid.</li>
+  <li>Upload the .aab under <strong>Internal testing</strong> and install it from the link you get.</li>
+  <li>Fill in the store listing, content rating, audience, ads (yes, if you use AdMob) and Data safety.</li>
+  <li>Send it to production.</li>
+</ol>
+<p>Personal developer accounts made after 13 November 2023 must first run a closed test with at least 12 testers for 14 days in a row. See <a href="https://support.google.com/googleplay/android-developer/answer/14151465">Google's rule</a>.</p>
+</section>
+
+<section id="ios">
+<h2><img src="assets/icons/crown.webp" alt="">iOS release</h2>
+<p>You need a Mac and a paid Apple Developer membership.</p>
+<ol>
+  <li>In <a href="https://appstoreconnect.apple.com">App Store Connect</a>, open Apps, click <strong>+</strong> and create an app with your bundle id. If the id isn't in the list, open the project in Xcode once with your team selected.</li>
+  <li>Open <code>ios/Runner.xcworkspace</code> in Xcode. Under <strong>Signing &amp; Capabilities</strong>, check your team and bundle id for all build types.</li>
+  <li>The game sends no notifications. If <strong>Push Notifications</strong> is in the list of capabilities, remove it with the bin button.</li>
+  <li>Build the app:
+<div class="code"><pre><code>flutter build ipa</code></pre></div></li>
+  <li>Upload the .ipa file from <code>build/ios/ipa/</code> with Apple's free <a href="https://apps.apple.com/app/transporter/id1450874784">Transporter</a> app.</li>
+  <li>Wait until the build shows up in App Store Connect, then test it with <strong>TestFlight</strong>.</li>
+  <li>Add your screenshots, description, privacy details, in-app purchases and the build, then send it for review.</li>
+</ol>
+<p>In the review notes, say how to reach the shop and the login, so the reviewer can find them.</p>
+</section>
+
+<section id="web">
+<h2><img src="assets/icons/levels.webp" alt="">Web and desktop</h2>
+<h3>Build the web version</h3>
+<div class="code"><pre><code>flutter build web</code></pre></div>
+<p>Upload <strong>everything inside</strong> <code>build/web/</code> to your host. It is a normal static site, so any host works: cPanel, Firebase Hosting, Netlify, Vercel or your own server. Nothing needs to be installed there.</p>
+<p>To run it in a folder of your site, such as <code>mysite.com/games/paint/</code>, give the folder with a slash at both ends:</p>
+<div class="code"><pre><code>flutter build web --base-href /games/paint/</code></pre></div>
+<ul>
+  <li>Opening <code>index.html</code> by double-click doesn't work. The game needs a web address.</li>
+  <li>To try the finished files on your computer, run this and open <code>http://localhost:5000</code>:
+<div class="code"><pre><code>cd build/web
+python3 -m http.server 5000</code></pre></div></li>
+  <li>Sound starts after the first tap. Browsers don't allow it earlier.</li>
+  <li>Progress is kept in the player's browser, unless you set up the <a href="#login">Google login</a>.</li>
+  <li><code>flutter build web --wasm</code> can run faster in new browsers. Test it well before you use it.</li>
+</ul>
+<p>Before you upload, change the title, description and colours in <code>web/index.html</code> and <code>web/manifest.json</code>.</p>
+<h3>Desktop</h3>
+<p>Build each one on its own system:</p>
+<div class="scroll"><table>
+<tr><th>System</th><th>Command</th><th>Result</th></tr>
+<tr><td>macOS</td><td><code>flutter build macos</code></td><td><code>build/macos/Build/Products/Release/</code></td></tr>
+<tr><td>Windows</td><td><code>flutter build windows</code></td><td><code>build\windows\x64\runner\Release\</code>. Share the whole folder, not only the .exe</td></tr>
+<tr><td>Linux</td><td><code>flutter build linux</code></td><td><code>build/linux/x64/release/bundle/</code>. Share the whole folder</td></tr>
+</table></div>
+<p>For the Mac App Store or signed downloads, follow <a href="https://docs.flutter.dev/deployment/macos">Flutter's macOS guide</a>.</p>
+</section>
+
+<section id="stores">
+<h2><img src="assets/icons/star.webp" alt="">Getting through review</h2>
+<div class="note stop"><strong>Please read this part.</strong> Other people can buy this game too. If you change only the name, a store can reject your app as a copy.</div>
+<p>Apple's <a href="https://developer.apple.com/app-store/review/guidelines/#minimum-functionality">rule 4.2.6</a> rejects apps made from a sold template unless the provider of the app's content submits them. Its <a href="https://developer.apple.com/app-store/review/guidelines/#spam">rule 4.3</a> is about spam and repeated apps. Google Play has a similar <a href="https://support.google.com/googleplay/android-developer/answer/9899034">spam policy</a>. Nobody can promise that an app will be approved, but a game that is really yours has a much better chance.</p>
+<h3>Make it different</h3>
+<ul class="check">
+  <li><label><input type="checkbox"> <span>A new name, logo and icon</span></label></li>
+  <li><label><input type="checkbox"> <span>New colours, and fonts if you can</span></label></li>
+  <li><label><input type="checkbox"> <span>A road other than <code>loop</code></span></label></li>
+  <li><label><input type="checkbox"> <span>Your own choice of level packs, with some pictures of your own</span></label></li>
+  <li><label><input type="checkbox"> <span>Other vehicle crews, or at least your own names, order and prices</span></label></li>
+  <li><label><input type="checkbox"> <span>New land names, colours and weather on the map</span></label></li>
+  <li><label><input type="checkbox"> <span>Your own music</span></label></li>
+  <li><label><input type="checkbox"> <span>Your own store text and screenshots. Don't copy ours</span></label></li>
+</ul>
+<h3>Last check before you publish</h3>
+<ul class="check">
+  <li><label><input type="checkbox"> <span>The package id is yours on every platform</span></label></li>
+  <li><label><input type="checkbox"> <span>All AdMob ids are yours. Search the project for <code>3940256099942544</code>, Google's test number. It should find nothing</span></label></li>
+  <li><label><input type="checkbox"> <span>The five products are active and a test purchase worked</span></label></li>
+  <li><label><input type="checkbox"> <span>Your privacy policy is online, and linked in the store and in the game</span></label></li>
+  <li><label><input type="checkbox"> <span>The WRTeam Games opening animation is off, unless you want it</span></label></li>
+  <li><label><input type="checkbox"> <span>The Android build is signed with your own key</span></label></li>
+  <li><label><input type="checkbox"> <span>The version number went up</span></label></li>
+  <li><label><input type="checkbox"> <span>You played a release build on a real phone</span></label></li>
+</ul>
+<h3>Screenshots for your store page</h3>
+<p>Run <code>flutter test tool/screenshots.dart</code> after your changes. The pictures land in <code>build/screenshots/</code>. The stores have their own sizes, so check those before you upload. The grey strip at the bottom of some pictures is a sample ad. Crop it off.</p>
+</section>
+
+<section id="help">
+<h2><img src="assets/icons/settings.webp" alt="">Problems and answers</h2>
+<details><summary>The game stops at startup after I changed brand.json</summary>
+<p>Look in the terminal for a line that starts with <code>brand.json:</code>. It names the setting and shows how it should look. If you see <code>FormatException: Unexpected character</code>, a comma or a quote is missing. The message gives the line number.</p></details>
+<details><summary>"The current Dart SDK version is ..." or "version solving failed"</summary>
+<p>Your Flutter is too old. Run <code>flutter upgrade</code>, then <code>flutter pub get</code>.</p></details>
+<details><summary>Android: the build runs out of memory, or the computer freezes</summary>
+<p>The project lets the Android build use up to 8 GB. On a smaller computer, open <code>android/gradle.properties</code> and change <code>-Xmx8G</code> to <code>-Xmx4G</code>, and <code>-XX:MaxMetaspaceSize=4G</code> to <code>2G</code>.</p></details>
+<details><summary>Android: the app closes at once after I changed the package id</summary>
+<p>The first line of <code>MainActivity.kt</code> and <code>namespace</code> in <code>build.gradle.kts</code> must be the same. See <a href="#rename">Rename the app</a>. Then run <code>flutter clean</code>.</p></details>
+<details><summary>Android: "Keystore file not found" or "Keystore was tampered with"</summary>
+<p>The first means <code>storeFile</code> is wrong: with the key in <code>android/app/</code>, write only its file name. The second nearly always means a wrong password in <code>key.properties</code>.</p></details>
+<details><summary>iOS: "No profiles for ... were found" or a signing error</summary>
+<p>Choose your own team and bundle id in Xcode. With a free Apple account, also remove Sign in with Apple. See <a href="#run">First run on an iPhone</a>.</p></details>
+<details><summary>iOS: an error about pods</summary>
+<div class="code"><pre><code>flutter clean
+flutter pub get
+cd ios
+pod install --repo-update</code></pre></div></details>
+<details><summary>I see no ads</summary>
+<p>Ads show on Android and iOS only. New AdMob units need time. Check that your app id and unit ids are for the right platform, and that you didn't buy No more ads on that phone. The terminal shows AdMob's reason.</p></details>
+<details><summary>The shop is empty</summary>
+<p>The store returned no products. Check that they are active, that the ids match <code>brand.json</code>, that the package id matches the store, and that you installed the game from a test track. On iOS, the Paid Apps Agreement must be accepted.</p></details>
+<details><summary>My logo doesn't show</summary>
+<p>The name in <code>assets/brand/logo.json</code> must match <code>app.name</code> in <code>brand.json</code>, letter for letter.</p></details>
+<details><summary>My new crew gives "Missing image"</summary>
+<p>A picture is missing, or the folder isn't listed under <code>assets:</code> in <code>pubspec.yaml</code>. The message names the picture.</p></details>
+<details><summary>Google login says "Could not sign in"</summary>
+<p>On the web, the exact address must be under Authorised JavaScript origins, with <code>https://</code> and without a slash at the end. Also check that Google is turned on in Firebase and that the audience is In production.</p></details>
+<details><summary>Play Games sign-in works on my phone but not from the Play Store</summary>
+<p>Add a credential with the SHA-1 of the <strong>app signing key</strong> from Play Console. Your own upload key isn't enough.</p></details>
+<details><summary>Can I translate the game?</summary>
+<p>The game is in English. The names in <code>brand.json</code> are easy to change. The other words are in the files in <code>lib/screens/</code>, and there is no language switch.</p></details>
+<details><summary>Does the game send notifications?</summary>
+<p>No.</p></details>
+<details><summary>Can I add more than 1,000 levels?</summary>
+<p>Not without changing code. You can replace any of the 1,000 pictures. See <a href="#levels">Add your own pictures</a>.</p></details>
+<details><summary>The game is slow on an old phone</summary>
+<p>Set <code>gameplay.graphics</code> to <code>light</code>. Debug builds are always slower, so test with <code>flutter run --release</code>.</p></details>
+</section>
+
+<section id="files">
+<h2><img src="assets/icons/daily.webp" alt="">File structure</h2>
+<div class="code"><pre><code>assets/
+  brand/        brand.json (all settings), logo.webp, logo.json
+  audio/        sounds and music
+  fonts/        fonts
+  icons/        menu icons
+  levels/       the ten level packs, made by a tool
+  profiles/     100 profile pictures
+  skins/        one folder per vehicle crew
+  world/        town, map, blocks and parking pictures
+library/
+  pictures.json the 1,000 pictures the levels are made from
+  icon/         app icon pictures
+backend/        Firebase rules and the login settings example
+licensing/      licences of the work by others
+lib/            the game's code
+  main.dart     starts the game
+  app/          pages and theme
+  brand/        reads and checks brand.json
+  engine/       rules of the game, roads and level building
+  game/         drawing and playing a level
+  models/       what a level looks like in code
+  providers/    coins, progress, quests and other saved things
+  screens/      every page and pop-up
+  services/     ads, shop, sound, reviews, login and cloud saves
+  widgets/      buttons, signs and other shared parts
+  wrteam_intro/ the opening animation
+tool/           helper tools, listed below
+test/           automatic checks
+android/ ios/ web/ macos/ windows/ linux/
+pubspec.yaml    version, packages, and the list of asset folders</code></pre></div>
+<h3>Tools</h3>
+<div class="scroll"><table>
+<tr><th>Command</th><th>What it does</th></tr>
+<tr><td><code>flutter test tool/screenshots.dart</code></td><td>Saves pictures of every screen</td></tr>
+<tr><td><code>flutter test tool/draw_brand_art.dart</code></td><td>Redraws the app icon in your colours</td></tr>
+<tr><td><code>python3 tool/apply_icons.py</code></td><td>Copies the icon to every platform</td></tr>
+<tr><td><code>dart run tool/build_levels.dart</code></td><td>Builds levels from <code>library/pictures.json</code></td></tr>
+<tr><td><code>flutter run -t tool/level.dart --dart-define=LEVEL=100</code></td><td>Opens one level</td></tr>
+<tr><td><code>flutter test tool/coins.dart</code></td><td>Shows what a player earns with your numbers</td></tr>
+<tr><td><code>flutter run --profile -t tool/speed.dart</code></td><td>Measures how fast each screen draws on your device</td></tr>
+<tr><td><code>bash tool/blender/render_all.sh</code></td><td>Renders all art again with Blender 5</td></tr>
+<tr><td><code>python3 tool/make_audio.py</code></td><td>Makes all sounds again. Needs numpy, scipy and ffmpeg</td></tr>
+</table></div>
+</section>
+
+<section id="credits">
+<h2><img src="assets/icons/crown.webp" alt="">Credits and licences</h2>
+<p>The vehicles, town, icons, profile pictures, sounds and music were made for this game. The work below is by others, and its licences allow use in commercial apps. Their full texts are in the <code>licensing/</code> folder. Keep that folder with the source code.</p>
+<div class="scroll"><table>
+<tr><th>Work</th><th>Used for</th><th>Licence</th></tr>
+<tr><td><a href="https://github.com/microsoft/fluentui-emoji">Fluent Emoji</a> by Microsoft</td><td>647 level pictures, redrawn as pixel art</td><td><a href="licensing/fluent-emoji-MIT.txt">MIT</a></td></tr>
+<tr><td><a href="https://github.com/googlefonts/noto-emoji">Noto Emoji</a> by Google</td><td>353 level pictures, redrawn as pixel art</td><td><a href="licensing/noto-emoji-Apache-2.0.txt">Apache 2.0</a></td></tr>
+<tr><td><a href="https://fonts.google.com/specimen/Luckiest+Guy">Luckiest Guy</a> by Astigmatic</td><td>Headlines. Line height changed</td><td><a href="licensing/luckiest-guy-Apache-2.0.txt">Apache 2.0</a></td></tr>
+<tr><td><a href="https://fonts.google.com/specimen/Barlow">Barlow and Barlow Condensed</a> by The Barlow Project</td><td>Text and numbers</td><td><a href="licensing/barlow-OFL.txt">SIL OFL 1.1</a></td></tr>
+<tr><td><a href="https://fonts.google.com/specimen/Fredoka">Fredoka</a></td><td>Building the 3D logo</td><td><a href="licensing/fredoka-OFL.txt">SIL OFL 1.1</a></td></tr>
+</table></div>
+<h3>Flutter packages</h3>
+<p>These download when you run <code>flutter pub get</code>. Players can read all licences in the game, under Settings, Open-source credits.</p>
+<p><a href="https://pub.dev/packages/flame">flame</a>, <a href="https://pub.dev/packages/flutter_riverpod">flutter_riverpod</a>, <a href="https://pub.dev/packages/flutter_soloud">flutter_soloud</a>, <a href="https://pub.dev/packages/games_services">games_services</a>, <a href="https://pub.dev/packages/go_router">go_router</a>, <a href="https://pub.dev/packages/google_mobile_ads">google_mobile_ads</a>, <a href="https://pub.dev/packages/http">http</a>, <a href="https://pub.dev/packages/crypto">crypto</a>, <a href="https://pub.dev/packages/in_app_purchase">in_app_purchase</a>, <a href="https://pub.dev/packages/in_app_review">in_app_review</a>, <a href="https://pub.dev/packages/shared_preferences">shared_preferences</a>, <a href="https://pub.dev/packages/sign_in_with_apple">sign_in_with_apple</a>, <a href="https://pub.dev/packages/url_launcher">url_launcher</a>, <a href="https://pub.dev/packages/web">web</a>.</p>
+<h3>Services the game can connect to</h3>
+<p><a href="https://admob.google.com">Google AdMob</a>, <a href="https://play.google.com/console">Google Play</a> Billing and Play Games, <a href="https://developer.apple.com/in-app-purchase/">Apple In-App Purchase</a>, Game Center, <a href="https://firebase.google.com">Firebase</a> Authentication and Firestore, <a href="https://developers.google.com/identity">Google sign-in</a> and <a href="https://developer.apple.com/sign-in-with-apple/">Sign in with Apple</a>. Each has its own terms, and some can cost money when many people use them.</p>
+<p>This guide uses the Luckiest Guy and Barlow fonts, and pictures from the game. Google, Android, Apple, iPhone, Flutter and other names belong to their owners.</p>
+</section>
+
+<section id="changes">
+<h2><img src="assets/icons/daily.webp" alt="">Changelog</h2>
+<h3>First release</h3>
+<ul>
+  <li>1,000 levels in ten packs, five roads and a daily picture</li>
+  <li>Eight vehicle crews, ten colour sets and 100 profile pictures</li>
+  <li>AdMob ads, in-app purchases and store reviews</li>
+  <li>Cloud saves with Play Games, Game Center, or Google and Apple login</li>
+  <li>Android, iOS, web, macOS, Windows and Linux</li>
+</ul>
+<h3>When you update</h3>
+<p>Keep a copy of your changed project first. In most cases you can take the new version and copy back your <code>brand.json</code>, <code>login.json</code>, <code>key.properties</code>, key file, logo and icons. Then repeat the steps in <a href="#rename">Rename the app</a>. If the new version has new settings, add them to your <code>brand.json</code>.</p>
+</section>
+
+<section id="support">
+<h2><img src="assets/icons/gift.webp" alt="">Support</h2>
+<p>Search this guide first, since most questions are answered here. If you are still stuck, write to <a href="mailto:games@wrteam.in">games@wrteam.in</a>. More of our games are at <a href="https://games.wrteam.in">games.wrteam.in</a>.</p>
+<p>It helps us to help you if you send:</p>
+<ul>
+  <li>your CodeCanyon purchase code</li>
+  <li>what you did, and what you expected</li>
+  <li>the full error text from the terminal, or a screenshot</li>
+  <li>the result of <code>flutter doctor -v</code>, and the platform you are building for</li>
+</ul>
+<div class="note stop"><strong>Never send</strong> passwords, your signing key or <code>key.properties</code>.</div>
+<p>What item support covers, and for how long, is in CodeCanyon's <a href="https://codecanyon.net/page/item_support_policy">support policy</a>. It doesn't include installing the game for you or changing it beyond its original features.</p>
+</section>
+
+</div>
+<footer><div class="wrap"><p>Pixel Paint Crew by <a href="https://games.wrteam.in">WRTeam Games</a> &middot; <a href="mailto:games@wrteam.in">games@wrteam.in</a></p></div></footer>
+</main>
+<script src="assets/docs.js"></script>
+</body>
+</html>
