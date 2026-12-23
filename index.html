@@ -35,6 +35,8 @@
     <a href="#reviews">Store reviews</a>
     <a href="#games">Play Games and Game Center</a>
     <a href="#login">Google and Apple login</a>
+    <a href="#notify">Reminders</a>
+    <a href="#firebase">Statistics and push</a>
     <a href="#online">Online-only play</a>
     <p>Publish</p>
     <a href="#privacy">Privacy policy</a>
@@ -133,6 +135,8 @@
 <tr><td>AdMob ads</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td><td>No</td></tr>
 <tr><td>In-app purchases</td><td>Yes</td><td>Yes</td><td>No</td><td>Yes</td><td>No</td></tr>
 <tr><td>Store review request</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td><td>No</td></tr>
+<tr><td>Reminders</td><td>Yes</td><td>Yes</td><td>No</td><td>Yes</td><td>No</td></tr>
+<tr><td>Statistics and push</td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
 <tr><td>Cloud save</td><td>Play Games</td><td>Game Center or Apple login</td><td>Google login</td><td>Google login</td><td>Google login</td></tr>
 </table></div>
 <p>Where ads or purchases don't work, the game hides those buttons by itself.</p>
@@ -441,6 +445,8 @@ flutter run</code></pre></div>
   <li><code>shop</code>: <a href="#shop">In-app purchases</a></li>
   <li><code>review</code>: <a href="#reviews">Store reviews</a></li>
   <li><code>account</code>: <a href="#games">Play Games and Game Center</a></li>
+  <li><code>notifications</code>: <a href="#notify">Reminders</a></li>
+  <li><code>analytics</code>: <a href="#firebase">Statistics and push</a></li>
   <li><code>online</code>: <a href="#online">Online-only play</a></li>
 </ul>
 </section>
@@ -797,6 +803,95 @@ firebase deploy --only firestore:rules --project YOUR_PROJECT_ID</code></pre></d
 <div class="note"><strong>Keep login.json to yourself.</strong> Git ignores it, so it won't end up in a shared project. Check it isn't in a zip you send to someone.</div>
 </section>
 
+<section id="notify">
+<h2><img src="assets/icons/daily.webp" alt="">Reminders</h2>
+<p>On Android, iOS and macOS the game can remind players to come back. This works right away: it needs no server, no Firebase and no account.</p>
+<h3>When a reminder comes</h3>
+<p>Each time a player leaves, the game plans at most one reminder a day. Opening the game clears them all.</p>
+<div class="scroll"><table>
+<tr><th>When</th><th>What</th></tr>
+<tr><td>7 pm on the day a daily streak of 2 or more would end</td><td>Keep your streak</td></tr>
+<tr><td>3 hours after leaving a picture that was a quarter or more painted</td><td>Finish it</td></tr>
+<tr><td>The next day, at the hour this player usually plays</td><td>A present left on the map, a land that is almost done, or else the daily picture</td></tr>
+<tr><td>After 2, 4, 7 and 14 days away</td><td>Come back. After that it stops</td></tr>
+</table></div>
+<h3>The question to the player</h3>
+<p>Nothing is sent before the player says yes. The game asks after their first daily picture or after a few levels, whichever comes first. After a "Not now" it asks once more, 30 levels later. Settings has a switch too.</p>
+<h3>Settings</h3>
+<div class="scroll"><table>
+<tr><th>Setting in <code>notifications</code></th><th>What it does</th></tr>
+<tr><td><code>reminders</code></td><td>The reminders above, on or off</td></tr>
+<tr><td><code>news</code></td><td>Messages you send yourself, on or off. See <a href="#firebase">Statistics and push</a></td></tr>
+<tr><td><code>askAfterPictures</code></td><td>Levels before the game asks, if the player hasn't won a daily picture yet</td></tr>
+<tr><td><code>quietFrom</code>, <code>quietTo</code></td><td>Hours without reminders, from 0 to 23. <code>21</code> and <code>9</code> mean none between 9 pm and 9 am</td></tr>
+</table></div>
+<h3>Your own words</h3>
+<p>Open <code>assets/brand/notifications.json</code>. Each kind has a list of texts, and the game takes a different one each day. Add as many as you like. These parts are filled in by the game:</p>
+<div class="scroll"><table>
+<tr><th>Kind</th><th>You can use</th></tr>
+<tr><td>All</td><td><code>{game}</code></td></tr>
+<tr><td><code>streak</code></td><td><code>{streak}</code>, the days in a row</td></tr>
+<tr><td><code>unfinished</code></td><td><code>{picture}</code> and <code>{percent}</code></td></tr>
+<tr><td><code>gift</code></td><td><code>{coins}</code></td></tr>
+<tr><td><code>land</code></td><td><code>{land}</code> and <code>{left}</code>, the pictures still to paint</td></tr>
+</table></div>
+<p>The small icon in the Android status bar is <code>android/app/src/main/res/drawable/ic_notification.xml</code>. Android shows only its shape, in one colour.</p>
+</section>
+
+<section id="firebase">
+<h2><img src="assets/icons/star.webp" alt="">Statistics and push</h2>
+<p>This is optional. With your own free Firebase project you can see how people play, and send messages to their devices. Without the settings file below, both stay off and the game works as before.</p>
+<h3>Set it up</h3>
+<ol>
+  <li>Open your project at <a href="https://console.firebase.google.com">Firebase</a>, or create one. If you use the <a href="#login">login</a>, take the same project.</li>
+  <li>Turn on <strong>Google Analytics</strong>: in the menu, open Analytics and follow the steps. Do this before you download the files below.</li>
+  <li>In Project settings, add an <strong>Android</strong> app with your package id and an <strong>iOS</strong> app with your bundle id. Skip the steps about adding code: they are done.</li>
+  <li>Download <code>google-services.json</code> and <code>GoogleService-Info.plist</code>. Then run this in the project folder, with the paths of your files:
+<div class="code"><pre><code>dart run tool/firebase.dart google-services.json GoogleService-Info.plist</code></pre></div></li>
+</ol>
+<p>This writes <code>assets/brand/firebase.json</code>, the only file the game needs. Don't copy the two downloads into the project.</p>
+<h4>For the web</h4>
+<p>Add a <strong>Web</strong> app in Firebase. It shows a list with <code>apiKey</code>, <code>appId</code> and so on. Copy the values to the <code>web</code> part of <code>firebase.json</code>, under the same names. Statistics need <code>measurementId</code>. Push needs <code>vapidKey</code>: in Project settings, Cloud Messaging, Web Push certificates, click Generate key pair. Push doesn't work when the game is shown inside another page.</p>
+<h4>Push on iOS</h4>
+<ol>
+  <li>In your <a href="https://developer.apple.com/account/resources/authkeys/list">Apple Developer account</a>, create a key with <strong>Apple Push Notifications service (APNs)</strong>.</li>
+  <li>In Firebase, open Project settings, Cloud Messaging, and upload the .p8 file for your iOS app.</li>
+  <li>In Xcode, open Signing &amp; Capabilities, click <strong>+ Capability</strong> and add <strong>Push Notifications</strong>.</li>
+</ol>
+<h3>Statistics</h3>
+<p>Only release builds send events, so your own testing stays out of your numbers. To try it:</p>
+<div class="code"><pre><code>flutter run --release --dart-define=SEND_STATS=true</code></pre></div>
+<p>Play a level, then open <strong>Realtime</strong> in Analytics. Normal reports take about a day.</p>
+<div class="scroll"><table>
+<tr><th>Event</th><th>What it tells</th></tr>
+<tr><td><code>level_start</code>, <code>level_win</code>, <code>level_lose</code>, <code>level_quit</code></td><td>A level. Carries level, picture, road, challenge, first (1 until it is won), tries; the last three also seconds, percent and boosters, and a win its stars</td></tr>
+<tr><td><code>daily_start</code>, <code>daily_win</code>, <code>daily_lose</code>, <code>daily_quit</code></td><td>The same for the daily picture, without a level number</td></tr>
+<tr><td><code>tutorial_begin</code>, <code>tutorial_complete</code></td><td>The first-time tutorial</td></tr>
+<tr><td><code>booster_used</code></td><td>A lifeline: booster and paid (coins, ad, free or stock)</td></tr>
+<tr><td><code>reward_ad</code></td><td>An ad watched for a reward: place and result (earned, closedEarly or unavailable)</td></tr>
+<tr><td><code>ad_break</code></td><td>A full-screen ad between levels: level</td></tr>
+<tr><td><code>crew_bought</code>, <code>paint_bought</code>, <code>picture_bought</code></td><td>Something bought with coins: item and coins</td></tr>
+<tr><td><code>gift_opened</code>, <code>quest_done</code>, <code>quest_chest</code></td><td>Rewards collected</td></tr>
+<tr><td><code>shop_buy</code>, <code>shop_paid</code></td><td>A purchase started, and one that was paid: item</td></tr>
+<tr><td><code>notif_ask</code>, <code>notif_switch</code>, <code>notif_open</code></td><td>Notifications: the answer to the question, a switch moved, and a tap with its kind and screen</td></tr>
+</table></div>
+<p>Players are also grouped by <code>premium</code> (yes or no), <code>crew</code> and <code>painted</code> (such as 10-49 levels). To see the values of an event in your reports, add them in Analytics under Admin, Custom definitions.</p>
+<div class="scroll"><table>
+<tr><th>Setting in <code>analytics</code></th><th>What it does</th></tr>
+<tr><td><code>enabled</code></td><td><code>false</code> turns statistics off for everyone</td></tr>
+<tr><td><code>onAtStart</code></td><td><code>false</code> sends nothing until the player turns on <strong>Share play stats</strong> in Settings. Use it where the law says players must agree first, such as in the EU</td></tr>
+</table></div>
+<p>The game never sends a name or the advertising id with its events.</p>
+<h3>Send a message</h3>
+<ol>
+  <li>In Firebase, open <strong>Messaging</strong> and create a notification campaign.</li>
+  <li>Write a title and a text, and choose your app. You can also choose a group, such as players with <code>premium</code> set to <code>no</code>.</li>
+  <li>To open a screen when it is tapped, add custom data with the key <code>screen</code> and one of these values: <code>home</code>, <code>play</code>, <code>daily</code>, <code>levels</code>, <code>garage</code>, <code>shop</code> or <code>profile</code>. With <code>play</code> you can add the key <code>level</code> and a number.</li>
+</ol>
+<p>Only players who said yes get it. It never interrupts a level, and nothing pops up while the game is open.</p>
+<div class="note"><strong>Update your privacy details.</strong> Name Firebase Analytics and Firebase Cloud Messaging in your privacy policy, and in the privacy forms of both stores.</div>
+</section>
+
 <section id="online">
 <h2><img src="assets/icons/no_ads.webp" alt="">Online-only play</h2>
 <p>The game works without internet. If you want ads to be able to load at all times, you can require a connection:</p>
@@ -814,20 +909,13 @@ firebase deploy --only firestore:rules --project YOUR_PROJECT_ID</code></pre></d
 <ul>
   <li>AdMob ads, and the data Google collects for them</li>
   <li>In-app purchases, handled by Google and Apple</li>
+  <li>Statistics and push, if you turned on <a href="#firebase">Firebase</a>: how the game is played, an id for the app on that device, and how to switch it off in Settings</li>
   <li>Cloud saves, if you turned on Play Games, Game Center or a login: the player's name, account id and game progress, and how to delete them</li>
 </ul>
 <p>Answer the <strong>Data safety</strong> form in Play Console and <strong>App Privacy</strong> in App Store Connect the same way.</p>
 <h3>Add the link inside the game</h3>
-<p>Apple also wants the link <a href="https://developer.apple.com/app-store/review/guidelines/#privacy">inside the app</a>. The game has no setting for this yet, so add a button to the Settings pop-up. Open <code>lib/screens/settings_sheet.dart</code>.</p>
-<ol>
-  <li>At the top, under the line that imports <code>flutter_riverpod</code>, add:
-<div class="code"><pre><code>import 'package:url_launcher/url_launcher.dart';</code></pre></div></li>
-  <li>Find the line with <code>child: const Text('Done')</code>. Above it, add this with your own address:
-<div class="code"><pre><code>        ToyButton(
-          onTap: () => launchUrl(Uri.parse('https://example.com/privacy'), mode: LaunchMode.externalApplication),
-          color: brand.secondary, child: const Text('Privacy policy')),</code></pre></div></li>
-</ol>
-<div class="shots two"><figure><img src="assets/img/settings.webp" width="480" height="974" loading="lazy" alt="Settings pop-up"><figcaption>The Settings pop-up, before you add the button</figcaption></figure></div>
+<p>Apple also wants the link <a href="https://developer.apple.com/app-store/review/guidelines/#privacy">inside the app</a>. Put its address in <code>app.privacyPolicy</code> in <code>brand.json</code>, and it shows at the bottom of the Settings pop-up.</p>
+<div class="shots two"><figure><img src="assets/img/settings.webp" width="480" height="974" loading="lazy" alt="Settings pop-up"><figcaption>The Settings pop-up</figcaption></figure></div>
 </section>
 
 <section id="android">
@@ -868,7 +956,7 @@ storeFile=upload-keystore.jks</code></pre></div>
 <ol>
   <li>In <a href="https://appstoreconnect.apple.com">App Store Connect</a>, open Apps, click <strong>+</strong> and create an app with your bundle id. If the id isn't in the list, open the project in Xcode once with your team selected.</li>
   <li>Open <code>ios/Runner.xcworkspace</code> in Xcode. Under <strong>Signing &amp; Capabilities</strong>, check your team and bundle id for all build types.</li>
-  <li>The game sends no notifications. If <strong>Push Notifications</strong> is in the list of capabilities, remove it with the bin button.</li>
+  <li>If you use <a href="#firebase">push</a>, check that <strong>Push Notifications</strong> is in the list of capabilities. If you don't, remove it with the bin button. Reminders don't need it.</li>
   <li>Build the app:
 <div class="code"><pre><code>flutter build ipa</code></pre></div></li>
   <li>Upload the .ipa file from <code>build/ios/ipa/</code> with Apple's free <a href="https://apps.apple.com/app/transporter/id1450874784">Transporter</a> app.</li>
@@ -896,7 +984,7 @@ python3 -m http.server 5000</code></pre></div></li>
 </ul>
 <p>Before you upload, change the title, description and colours in <code>web/index.html</code> and <code>web/manifest.json</code>.</p>
 <h3>Desktop</h3>
-<p>Build each one on its own system:</p>
+<p>Build each one on its own system. The first Windows build downloads Firebase's Windows files, which are large, so it needs internet and takes longer.</p>
 <div class="scroll"><table>
 <tr><th>System</th><th>Command</th><th>Result</th></tr>
 <tr><td>macOS</td><td><code>flutter build macos</code></td><td><code>build/macos/Build/Products/Release/</code></td></tr>
@@ -970,7 +1058,7 @@ pod install --repo-update</code></pre></div></details>
 <details><summary>Can I translate the game?</summary>
 <p>The game is in English. The names in <code>brand.json</code> are easy to change. The other words are in the files in <code>lib/screens/</code>, and there is no language switch.</p></details>
 <details><summary>Does the game send notifications?</summary>
-<p>No.</p></details>
+<p>Yes, if the player agrees. <a href="#notify">Reminders</a> work right away. Messages you write yourself need <a href="#firebase">Firebase</a>.</p></details>
 <details><summary>Can I add more than 1,000 levels?</summary>
 <p>Not without changing code. You can replace any of the 1,000 pictures. See <a href="#levels">Add your own pictures</a>.</p></details>
 <details><summary>The game is slow on an old phone</summary>
@@ -980,7 +1068,7 @@ pod install --repo-update</code></pre></div></details>
 <section id="files">
 <h2><img src="assets/icons/daily.webp" alt="">File structure</h2>
 <div class="code"><pre><code>assets/
-  brand/        brand.json (all settings), logo.webp, logo.json
+  brand/        brand.json (all settings), notifications.json, logo.webp, logo.json
   audio/        sounds and music
   fonts/        fonts
   icons/        menu icons
@@ -991,7 +1079,7 @@ pod install --repo-update</code></pre></div></details>
 library/
   pictures.json the 1,000 pictures the levels are made from
   icon/         app icon pictures
-backend/        Firebase rules and the login settings example
+backend/        Firebase rules, and examples of login.json and firebase.json
 licensing/      licences of the work by others
 lib/            the game's code
   main.dart     starts the game
@@ -1002,7 +1090,7 @@ lib/            the game's code
   models/       what a level looks like in code
   providers/    coins, progress, quests and other saved things
   screens/      every page and pop-up
-  services/     ads, shop, sound, reviews, login and cloud saves
+  services/     ads, shop, sound, reviews, login, cloud saves, statistics and notifications
   widgets/      buttons, signs and other shared parts
   wrteam_intro/ the opening animation
 tool/           helper tools, listed below
@@ -1017,6 +1105,7 @@ pubspec.yaml    version, packages, and the list of asset folders</code></pre></d
 <tr><td><code>python3 tool/apply_icons.py</code></td><td>Copies the icon to every platform</td></tr>
 <tr><td><code>dart run tool/build_levels.dart</code></td><td>Builds levels from <code>library/pictures.json</code></td></tr>
 <tr><td><code>flutter run -t tool/level.dart --dart-define=LEVEL=100</code></td><td>Opens one level</td></tr>
+<tr><td><code>dart run tool/firebase.dart</code></td><td>Writes <code>firebase.json</code> from the files Firebase gives you</td></tr>
 <tr><td><code>flutter test tool/coins.dart</code></td><td>Shows what a player earns with your numbers</td></tr>
 <tr><td><code>flutter run --profile -t tool/speed.dart</code></td><td>Measures how fast each screen draws on your device</td></tr>
 <tr><td><code>bash tool/blender/render_all.sh</code></td><td>Renders all art again with Blender 5</td></tr>
@@ -1037,15 +1126,23 @@ pubspec.yaml    version, packages, and the list of asset folders</code></pre></d
 </table></div>
 <h3>Flutter packages</h3>
 <p>These download when you run <code>flutter pub get</code>. Players can read all licences in the game, under Settings, Open-source credits.</p>
-<p><a href="https://pub.dev/packages/flame">flame</a>, <a href="https://pub.dev/packages/flutter_riverpod">flutter_riverpod</a>, <a href="https://pub.dev/packages/flutter_soloud">flutter_soloud</a>, <a href="https://pub.dev/packages/games_services">games_services</a>, <a href="https://pub.dev/packages/go_router">go_router</a>, <a href="https://pub.dev/packages/google_mobile_ads">google_mobile_ads</a>, <a href="https://pub.dev/packages/http">http</a>, <a href="https://pub.dev/packages/crypto">crypto</a>, <a href="https://pub.dev/packages/in_app_purchase">in_app_purchase</a>, <a href="https://pub.dev/packages/in_app_review">in_app_review</a>, <a href="https://pub.dev/packages/shared_preferences">shared_preferences</a>, <a href="https://pub.dev/packages/sign_in_with_apple">sign_in_with_apple</a>, <a href="https://pub.dev/packages/url_launcher">url_launcher</a>, <a href="https://pub.dev/packages/web">web</a>.</p>
+<p><a href="https://pub.dev/packages/firebase_core">firebase_core</a>, <a href="https://pub.dev/packages/firebase_analytics">firebase_analytics</a>, <a href="https://pub.dev/packages/firebase_messaging">firebase_messaging</a>, <a href="https://pub.dev/packages/flutter_local_notifications">flutter_local_notifications</a>, <a href="https://pub.dev/packages/timezone">timezone</a>, <a href="https://pub.dev/packages/flame">flame</a>, <a href="https://pub.dev/packages/flutter_riverpod">flutter_riverpod</a>, <a href="https://pub.dev/packages/flutter_soloud">flutter_soloud</a>, <a href="https://pub.dev/packages/games_services">games_services</a>, <a href="https://pub.dev/packages/go_router">go_router</a>, <a href="https://pub.dev/packages/google_mobile_ads">google_mobile_ads</a>, <a href="https://pub.dev/packages/http">http</a>, <a href="https://pub.dev/packages/crypto">crypto</a>, <a href="https://pub.dev/packages/in_app_purchase">in_app_purchase</a>, <a href="https://pub.dev/packages/in_app_review">in_app_review</a>, <a href="https://pub.dev/packages/shared_preferences">shared_preferences</a>, <a href="https://pub.dev/packages/sign_in_with_apple">sign_in_with_apple</a>, <a href="https://pub.dev/packages/url_launcher">url_launcher</a>, <a href="https://pub.dev/packages/web">web</a>.</p>
 <h3>Services the game can connect to</h3>
-<p><a href="https://admob.google.com">Google AdMob</a>, <a href="https://play.google.com/console">Google Play</a> Billing and Play Games, <a href="https://developer.apple.com/in-app-purchase/">Apple In-App Purchase</a>, Game Center, <a href="https://firebase.google.com">Firebase</a> Authentication and Firestore, <a href="https://developers.google.com/identity">Google sign-in</a> and <a href="https://developer.apple.com/sign-in-with-apple/">Sign in with Apple</a>. Each has its own terms, and some can cost money when many people use them.</p>
+<p><a href="https://admob.google.com">Google AdMob</a>, <a href="https://play.google.com/console">Google Play</a> Billing and Play Games, <a href="https://developer.apple.com/in-app-purchase/">Apple In-App Purchase</a>, Game Center, <a href="https://firebase.google.com">Firebase</a> Authentication, Firestore, Analytics and Cloud Messaging, <a href="https://developers.google.com/identity">Google sign-in</a> and <a href="https://developer.apple.com/sign-in-with-apple/">Sign in with Apple</a>. Each has its own terms, and some can cost money when many people use them.</p>
 <p>This guide uses the Luckiest Guy and Barlow fonts, and pictures from the game. Google, Android, Apple, iPhone, Flutter and other names belong to their owners.</p>
 </section>
 
 <section id="changes">
 <h2><img src="assets/icons/daily.webp" alt="">Changelog</h2>
-<h3>First release</h3>
+<h3>Version 1.1.0</h3>
+<ul>
+  <li>Reminders on Android, iOS and macOS, with your own words and quiet hours</li>
+  <li>Play statistics with Firebase Analytics</li>
+  <li>Push messages with Firebase Cloud Messaging, which can open a screen or a level</li>
+  <li>New switches in Settings: Reminders, Game news and Share play stats</li>
+  <li>New in <code>brand.json</code>: <code>notifications</code> and <code>analytics</code>. If you update, copy both parts into yours, and add <code>notifications.json</code></li>
+</ul>
+<h3>Version 1.0.0</h3>
 <ul>
   <li>1,000 levels in ten packs, five roads and a daily picture</li>
   <li>Eight vehicle crews, ten colour sets and 100 profile pictures</li>
@@ -1054,7 +1151,7 @@ pubspec.yaml    version, packages, and the list of asset folders</code></pre></d
   <li>Android, iOS, web, macOS, Windows and Linux</li>
 </ul>
 <h3>When you update</h3>
-<p>Keep a copy of your changed project first. In most cases you can take the new version and copy back your <code>brand.json</code>, <code>login.json</code>, <code>key.properties</code>, key file, logo and icons. Then repeat the steps in <a href="#rename">Rename the app</a>. If the new version has new settings, add them to your <code>brand.json</code>.</p>
+<p>Keep a copy of your changed project first. In most cases you can take the new version and copy back your <code>brand.json</code>, <code>login.json</code>, <code>firebase.json</code>, <code>key.properties</code>, key file, logo and icons. Then repeat the steps in <a href="#rename">Rename the app</a>. If the new version has new settings, add them to your <code>brand.json</code>.</p>
 </section>
 
 <section id="support">
