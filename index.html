@@ -26,6 +26,7 @@
     <a href="#logo">Logo, icon and colours</a>
     <a href="#settings">All settings</a>
     <a href="#levels">Roads, levels and packs</a>
+    <a href="#tower">Tower</a>
     <a href="#vehicles">Vehicles</a>
     <a href="#pictures">Profile pictures</a>
     <a href="#sounds">Sounds and music</a>
@@ -448,6 +449,7 @@ flutter run</code></pre></div>
   <li><code>shop</code>: <a href="#shop">In-app purchases</a></li>
   <li><code>review</code>: <a href="#reviews">Store reviews</a></li>
   <li><code>account</code>: <a href="#games">Play Games and Game Center</a></li>
+  <li><code>modes</code> and <code>tower</code>: <a href="#tower">Tower</a></li>
   <li><code>notifications</code>: <a href="#notify">Reminders</a></li>
   <li><code>analytics</code>: <a href="#firebase">Statistics and push</a></li>
   <li><code>online</code>: <a href="#online">Online-only play</a></li>
@@ -520,6 +522,45 @@ flutter run</code></pre></div>
 <p>Want whole packs harder or easier? Change <code>Target.of</code> in <code>lib/engine/level_builder.dart</code>, delete the pack's file in <code>assets/levels/</code>, and build it again.</p>
 <p>To jump straight to one level on your phone, without touching the saved progress:</p>
 <div class="code"><pre><code>flutter run -t tool/level.dart --dart-define=LEVEL=100</code></pre></div>
+</section>
+
+<section id="tower">
+<h2><img src="assets/icons/gift.webp" alt="">Tower</h2>
+<p>The second way to play, without a timer. Players build more than 100 items out of blocks, one floor at a time.</p>
+<div class="shots"><figure><img src="assets/img/towers.webp" width="393" height="852" loading="lazy" alt="List of towers"><figcaption>Finished towers stand in full colour</figcaption></figure><figure><img src="assets/img/tower-play.webp" width="393" height="852" loading="lazy" alt="Playing a tower"><figcaption>Choose a vehicle, then a side of the road. Both views are hit at the same time</figcaption></figure><figure><img src="assets/img/tower-won.webp" width="393" height="852" loading="lazy" alt="A finished tower"><figcaption>The finished item</figcaption></figure></div>
+<ol>
+  <li>The player chooses a vehicle. The numbers show how many blocks it would paint from each side.</li>
+  <li>They tap a side of the road, and the vehicle drives along it. It paints inwards until a block of another colour is in the way.</li>
+  <li>A vehicle with paint left needs a parking space. When no vehicle can paint any more, the player is stuck.</li>
+  <li>When a floor is full, the road climbs to the next one.</li>
+</ol>
+<h3>Choose what to offer</h3>
+<div class="code"><pre><code>"modes": { "classic": true, "tower": true },
+"tower": {
+  "unlockAfter": 10,
+  "unlockAll": false,
+  "count": 0,
+  "items": [],
+  "extraBays": 0,
+  "undo": true
+}</code></pre></div>
+<div class="scroll"><table>
+<tr><th>Setting</th><th>What it does</th></tr>
+<tr><td><code>modes</code></td><td>Offer the classic levels, Tower, or both. At least one must be <code>true</code></td></tr>
+<tr><td><code>tower.unlockAfter</code></td><td>Classic levels to paint before Tower opens. <code>0</code> opens it at once</td></tr>
+<tr><td><code>tower.unlockAll</code></td><td><code>true</code> opens every tower from the start</td></tr>
+<tr><td><code>tower.count</code></td><td>How many towers to offer, starting with the easiest. <code>0</code> means all</td></tr>
+<tr><td><code>tower.items</code></td><td>Only these towers, in your order, such as <code>["Cactus", "Pagoda"]</code>. The names are in <code>assets/towers/towers.json</code>. <code>[]</code> means all</td></tr>
+<tr><td><code>tower.extraBays</code></td><td>Extra parking spaces in every tower. More makes them easier</td></tr>
+<tr><td><code>tower.undo</code></td><td>Whether players can take back a drive. Three stars are for never doing so</td></tr>
+<tr><td><code>economy.towerCoins</code></td><td>Coins for building a tower the first time. Each star adds <code>economy.starCoins</code></td></tr>
+</table></div>
+<div class="note"><strong>Only Tower?</strong> The Levels sign goes away, and the home screen shows the next tower. The daily picture is a classic level, so set <code>daily.enabled</code> to <code>false</code> if you don't want it.</div>
+<h3>Add your own item</h3>
+<p>The items are short pieces of code in <code>tool/tower_models.dart</code>. Each says which colour a block has at a place, or <code>-1</code> for no block. Copy one, change it, and run:</p>
+<div class="code"><pre><code>flutter test tool/tower_sheet.dart
+dart run tool/build_towers.dart</code></pre></div>
+<p>The first saves pictures of all items in <code>build/towers/</code>, so you can see yours. The second works out the vehicles, checks that every tower can be won, and sorts them from easy to hard.</p>
 </section>
 
 <section id="vehicles">
@@ -875,6 +916,7 @@ firebase deploy --only firestore:rules --project YOUR_PROJECT_ID</code></pre></d
 <tr><td><code>booster_used</code></td><td>A lifeline: booster and paid (coins, ad, free or stock)</td></tr>
 <tr><td><code>reward_ad</code></td><td>An ad watched for a reward: place and result (earned, closedEarly or unavailable)</td></tr>
 <tr><td><code>ad_break</code></td><td>A full-screen ad between levels: level</td></tr>
+<tr><td><code>tower_start</code>, <code>tower_win</code>, <code>tower_stuck</code></td><td>A tower: tower and item, and for a win its stars and sends, or the floor it got stuck on</td></tr>
 <tr><td><code>crew_bought</code>, <code>paint_bought</code>, <code>picture_bought</code></td><td>Something bought with coins: item and coins</td></tr>
 <tr><td><code>gift_opened</code>, <code>quest_done</code>, <code>quest_chest</code></td><td>Rewards collected</td></tr>
 <tr><td><code>shop_buy</code>, <code>shop_paid</code></td><td>A purchase started, and one that was paid: item</td></tr>
@@ -891,7 +933,7 @@ firebase deploy --only firestore:rules --project YOUR_PROJECT_ID</code></pre></d
 <ol>
   <li>In Firebase, open <strong>Messaging</strong> and create a notification campaign.</li>
   <li>Write a title and a text, and choose your app. You can also choose a group, such as players with <code>premium</code> set to <code>no</code>.</li>
-  <li>To open a screen when it is tapped, add custom data with the key <code>screen</code> and one of these values: <code>home</code>, <code>play</code>, <code>daily</code>, <code>levels</code>, <code>garage</code>, <code>shop</code> or <code>profile</code>. With <code>play</code> you can add the key <code>level</code> and a number.</li>
+  <li>To open a screen when it is tapped, add custom data with the key <code>screen</code> and one of these values: <code>home</code>, <code>play</code>, <code>daily</code>, <code>levels</code>, <code>tower</code>, <code>garage</code>, <code>shop</code> or <code>profile</code>. With <code>play</code> you can add the key <code>level</code> and a number.</li>
 </ol>
 <p>Only players who said yes get it. It never interrupts a level, and nothing pops up while the game is open.</p>
 <div class="note"><strong>Update your privacy details.</strong> Name Firebase Analytics and Firebase Cloud Messaging in your privacy policy, and in the privacy forms of both stores.</div>
@@ -1078,6 +1120,7 @@ pod install --repo-update</code></pre></div></details>
   fonts/        fonts
   icons/        menu icons
   levels/       the ten level packs, made by a tool
+  towers/       the towers, made by a tool
   profiles/     100 profile pictures
   skins/        one folder per vehicle crew
   world/        town, map, blocks and parking pictures
@@ -1095,6 +1138,7 @@ lib/            the game's code
   models/       what a level looks like in code
   providers/    coins, progress, quests and other saved things
   screens/      every page and pop-up
+  tower/        the Tower mode
   services/     ads, shop, sound, reviews, login, cloud saves, statistics and notifications
   widgets/      buttons, signs and other shared parts
   wrteam_intro/ the opening animation
@@ -1141,6 +1185,7 @@ pubspec.yaml    version, packages, and the list of asset folders</code></pre></d
 <h2><img src="assets/icons/daily.webp" alt="">Changelog</h2>
 <h3>Version 1.1.0</h3>
 <ul>
+  <li>Tower, a second way to play: more than 100 items to build floor by floor, without a timer</li>
   <li>Reminders on Android, iOS and macOS, with your own words and quiet hours</li>
   <li>Play statistics with Firebase Analytics</li>
   <li>Push messages with Firebase Cloud Messaging, which can open a screen or a level</li>
@@ -1148,7 +1193,7 @@ pubspec.yaml    version, packages, and the list of asset folders</code></pre></d
   <li>The garage shows three cards in a row on phones, and one swipe is enough to go back on Android</li>
   <li>Players get their Google, Apple, Play Games or Game Center name when they sign in</li>
   <li>New switches in Settings: Reminders, Game news and Share play stats</li>
-  <li>New in <code>brand.json</code>: <code>notifications</code> and <code>analytics</code>. If you update, copy both parts into yours, and add <code>notifications.json</code></li>
+  <li>New in <code>brand.json</code>: <code>notifications</code>, <code>analytics</code>, <code>modes</code>, <code>tower</code> and <code>economy.towerCoins</code>. If you update, copy them into yours with the new <code>levels</code> settings, and add <code>notifications.json</code></li>
 </ul>
 <h3>Version 1.0.0</h3>
 <ul>
