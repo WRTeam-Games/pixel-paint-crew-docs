@@ -526,7 +526,7 @@ flutter run</code></pre></div>
 
 <section id="tower">
 <h2><img src="assets/icons/gift.webp" alt="">Tower</h2>
-<p>The second way to play: the same game as the classic levels, in 3D. A building stands inside the road instead of a flat picture, and there are 112 of them.</p>
+<p>The second way to play: the same game as the classic levels, in 3D. A building stands inside the road instead of a flat picture, and there are 120 of them in 12 sets of 10, from easy to hard.</p>
 <div class="shots"><figure><img src="assets/img/towers.webp" width="393" height="852" loading="lazy" alt="List of towers"><figcaption>Finished towers stand in their own little world. The ones to come are blueprints</figcaption></figure><figure><img src="assets/img/tower-play.webp" width="393" height="852" loading="lazy" alt="Playing a tower"><figcaption>The vehicles drive around the building and paint it floor by floor</figcaption></figure><figure><img src="assets/img/tower-won.webp" width="393" height="852" loading="lazy" alt="A finished tower"><figcaption>The finished item</figcaption></figure></div>
 <ul>
   <li>Vehicles, lanes, parking, boosters, combos, gold blocks, speed and stars work as in a classic level.</li>
@@ -539,6 +539,7 @@ flutter run</code></pre></div>
 <h3>Choose what to offer</h3>
 <div class="code"><pre><code>"modes": { "classic": true, "tower": true },
 "tower": {
+  "packs": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
   "unlockAfter": 10,
   "unlockAll": false,
   "count": 0,
@@ -548,10 +549,11 @@ flutter run</code></pre></div>
 <div class="scroll"><table>
 <tr><th>Setting</th><th>What it does</th></tr>
 <tr><td><code>modes</code></td><td>Offer the classic levels, Tower, or both. At least one must be <code>true</code></td></tr>
+<tr><td><code>tower.packs</code></td><td>Which sets of 10 to offer, from <code>1</code> (easiest) to <code>12</code>, in the order you list them. <code>[1, 2, 3]</code> gives the first 30 towers. Works like <code>levels.packs</code></td></tr>
 <tr><td><code>tower.unlockAfter</code></td><td>Classic levels to paint before Tower opens. <code>0</code> opens it at once</td></tr>
 <tr><td><code>tower.unlockAll</code></td><td><code>true</code> opens every tower from the start</td></tr>
-<tr><td><code>tower.count</code></td><td>How many towers to offer, starting with the easiest. <code>0</code> means all</td></tr>
-<tr><td><code>tower.items</code></td><td>Only these towers, in your order, such as <code>["Cactus", "Pagoda"]</code>. The names are in <code>assets/towers/towers.json</code>. <code>[]</code> means all</td></tr>
+<tr><td><code>tower.count</code></td><td>Stop after this many towers of those sets. <code>0</code> means all</td></tr>
+<tr><td><code>tower.items</code></td><td>Only these towers, in your order, such as <code>["Cactus", "Pagoda"]</code>. Names can come from any set, and <code>packs</code> and <code>count</code> are then ignored. <code>[]</code> offers the sets</td></tr>
 <tr><td><code>tower.extraBays</code></td><td>Extra parking spaces in every tower. More makes them easier</td></tr>
 <tr><td><code>economy.towerCoins</code></td><td>Coins for building a tower the first time. Each star adds <code>economy.starCoins</code></td></tr>
 </table></div>
@@ -560,7 +562,7 @@ flutter run</code></pre></div>
 <p>The items are short pieces of code in <code>tool/tower_models.dart</code>. Each says which colour a block has at a place, or <code>-1</code> for no block. Copy one, change it, and run:</p>
 <div class="code"><pre><code>flutter test tool/tower_sheet.dart
 dart run tool/build_towers.dart</code></pre></div>
-<p>The first saves pictures of all items in <code>build/towers/</code>, so you can see yours. The second works out the vehicles, checks that every tower can be won, and sorts them from easy to hard.</p>
+<p>The first saves pictures of all items in <code>build/towers/</code>, so you can see yours. The second works out the vehicles, checks that every tower can be won, and sorts them from easy to hard into sets of 10. The game ships 12 sets. If you make more or fewer, change <code>towerPacks</code> in <code>lib/brand/brand.dart</code>.</p>
 </section>
 
 <section id="vehicles">
@@ -1186,7 +1188,7 @@ pubspec.yaml    version, packages, and the list of asset folders</code></pre></d
 <h2><img src="assets/icons/daily.webp" alt="">Changelog</h2>
 <h3>Version 1.1.0</h3>
 <ul>
-  <li>Tower, a second way to play: the same game in 3D, with 112 items to build floor by floor. It can be turned off</li>
+  <li>Tower, a second way to play: the same game in 3D, with 120 items in 12 sets of 10 to build floor by floor. It can be turned off</li>
   <li>Reminders on Android, iOS and macOS, with your own words and quiet hours</li>
   <li>Play statistics with Firebase Analytics</li>
   <li>Push messages with Firebase Cloud Messaging, which can open a screen or a level</li>
