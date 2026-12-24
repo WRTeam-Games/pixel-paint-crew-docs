@@ -559,7 +559,7 @@ flutter run</code></pre></div>
 </table></div>
 <div class="note"><strong>Only Tower?</strong> The Levels sign goes away, and the home screen shows the next tower. The daily picture is a classic level, so set <code>daily.enabled</code> to <code>false</code> if you don't want it.</div>
 <h3>Add your own item</h3>
-<p>The items are short pieces of code in <code>tool/tower_models.dart</code>. Each says which colour a block has at a place, or <code>-1</code> for no block. Copy one, change it, and run:</p>
+<p>The items are short pieces of code in <code>tool/tower_models.dart</code>. Each says which colour a block has at a place, or <code>-1</code> for no block. Places are measured from -1 to 1, so one drawing works at any size, and blocks inside that nobody can see are left out by themselves. Copy one, change it, and run:</p>
 <div class="code"><pre><code>flutter test tool/tower_sheet.dart
 dart run tool/build_towers.dart</code></pre></div>
 <p>The first saves pictures of all items in <code>build/towers/</code>, so you can see yours. The second works out the vehicles, checks that every tower can be won, and sorts them from easy to hard into sets of 10. The game ships 12 sets. If you make more or fewer, change <code>towerPacks</code> in <code>lib/brand/brand.dart</code>.</p>
