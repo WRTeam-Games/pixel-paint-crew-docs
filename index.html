@@ -19,6 +19,7 @@
     <p>Get started</p>
     <a href="#start">What you get</a>
     <a href="#need">What you need</a>
+    <a href="#costs">Third-party costs</a>
     <a href="#run">Run the game</a>
     <a href="#test">Quick test</a>
     <p>Make it yours</p>
@@ -127,7 +128,9 @@
   <li>an <a href="https://developer.apple.com/programs/">Apple Developer Program</a> membership for iPhone and iPad</li>
   <li>an <a href="https://admob.google.com">AdMob</a> account, if you want ads</li>
   <li>a <a href="https://console.firebase.google.com">Firebase</a> project, only if you want Google or Apple login</li>
+  <li>an <a href="https://adsense.google.com">AdSense</a> account, only if you want the banner on the web version</li>
 </ul>
+<p>Some of these cost money. See <a href="#costs">Third-Party Services and Costs</a>.</p>
 
 <h3>What works where</h3>
 <div class="scroll"><table>
@@ -141,6 +144,24 @@
 <tr><td>Cloud save</td><td>Play Games</td><td>Game Center or Apple login</td><td>Google login</td><td>Google login</td><td>Google login</td></tr>
 </table></div>
 <p>Where ads or purchases don't work, the game hides those buttons by itself.</p>
+</section>
+
+<section id="costs">
+<h2><img src="assets/icons/shop.webp" alt="">Third-Party Services and Costs</h2>
+<div class="note stop"><strong>These costs are not included in the purchase price of this item.</strong> You use your own accounts with each company below, and you pay any fees directly to them.</div>
+<p>The game runs without any of these services. You only need the ones you turn on, and the store accounts if you publish there.</p>
+<div class="scroll"><table>
+<tr><th>Service</th><th>Used for</th><th>Cost</th></tr>
+<tr><td><a href="https://admob.google.com/">Google AdMob</a></td><td>Ads on Android and iOS. The project contains Google's test ids only</td><td>Free account, with Google's approval</td></tr>
+<tr><td><a href="https://adsense.google.com/">Google AdSense</a></td><td>The banner on the web version</td><td>Free account. Your own website needs Google's approval</td></tr>
+<tr><td><a href="https://firebase.google.com/pricing">Firebase</a></td><td>Authentication and Firestore for Google and Apple login with cloud saves, Analytics for play statistics, and Cloud Messaging for push</td><td>Free up to a limit, then paid by use</td></tr>
+<tr><td><a href="https://developers.google.com/games/services">Google Play Games Services</a></td><td>Cloud saves on Android</td><td>Free, but needs a Google Play developer account</td></tr>
+<tr><td><a href="https://developer.apple.com/game-center/">Apple Game Center</a> and <a href="https://developer.apple.com/sign-in-with-apple/">Sign in with Apple</a></td><td>Cloud saves and login on iOS</td><td>Free, but need a paid Apple Developer membership</td></tr>
+<tr><td><a href="https://play.google.com/console/signup">Google Play developer account</a></td><td>Publishing on Google Play and selling in-app purchases</td><td>One registration fee, and Google's share of each sale</td></tr>
+<tr><td><a href="https://developer.apple.com/programs/">Apple Developer Program</a></td><td>Publishing on the App Store and selling in-app purchases</td><td>Yearly fee, and Apple's share of each sale</td></tr>
+<tr><td>Web hosting and a domain name</td><td>Only if you put the web version online</td><td>Set by the host you choose</td></tr>
+</table></div>
+<p>Prices and rules can change, so check each company's own page before you start.</p>
 </section>
 
 <section id="run">
@@ -164,6 +185,7 @@ flutter doctor</code></pre></div>
 
 <h3>3. Get the packages</h3>
 <div class="code"><pre><code>flutter pub get</code></pre></div>
+<p>This also makes the plugin files for your computer, such as <code>GeneratedPluginRegistrant.swift</code>. They are not in the download, so run it before you open the project in Xcode or Android Studio.</p>
 
 <h3>4. Start it</h3>
 <p>Connect a phone, or start an emulator, then run:</p>
@@ -667,7 +689,7 @@ dart run tool/build_towers.dart</code></pre></div>
 <p>If you also create an <strong>IDFA</strong> message in AdMob, add this to <code>ios/Runner/Info.plist</code>, inside the first <code>&lt;dict&gt;</code>. The project doesn't have it yet.</p>
 <div class="code"><pre><code>&lt;key&gt;NSUserTrackingUsageDescription&lt;/key&gt;
 &lt;string&gt;This identifier will be used to deliver personalized ads to you.&lt;/string&gt;</code></pre></div>
-<p>Then follow <a href="https://developers.google.com/admob/ios/privacy/idfa">Google's IDFA guide</a>.</p>
+<p>Then follow <a href="https://developers.google.com/admob/ios/privacy/idfa">Google's IDFA guide</a>. In <code>ios/Runner/PrivacyInfo.xcprivacy</code>, also set <code>NSPrivacyCollectedDataTypeTracking</code> to <code>&lt;true/&gt;</code> for the device id, and say in App Store Connect that your app tracks.</p>
 <h4>iOS ad networks</h4>
 <p><code>Info.plist</code> has a list called <code>SKAdNetworkItems</code> with only Google's own entry. Replace it with the full list from <a href="https://developers.google.com/admob/ios/3p-skadnetworks">Google's page</a>, so other buyers' ads can be counted.</p>
 
@@ -694,7 +716,7 @@ dart run tool/build_towers.dart</code></pre></div>
 <h3>A banner on the web</h3>
 <p>The web version can show one <a href="https://adsense.google.com/">AdSense</a> banner on the menus. Your site needs AdSense approval first. Create a <strong>Display</strong> ad unit, then fill in <code>brand.json</code>:</p>
 <div class="code"><pre><code>"web": { "client": "ca-pub-0000000000000000", "slot": "0000000000", "allowedCheck": "" }</code></pre></div>
-<p>Leave <code>client</code> and <code>slot</code> as <code>""</code> for no web ads. The banner stays off when the game is shown inside a frame on another page, because AdSense does not allow that. Reward buttons stay hidden in browsers.</p>
+<p>AdSense is a separate Google service from AdMob, with its own account. See <a href="#costs">Third-Party Services and Costs</a>. Leave <code>client</code> and <code>slot</code> as <code>""</code> for no web ads. The banner stays off when the game is shown inside a frame on another page, because AdSense does not allow that. Reward buttons stay hidden in browsers.</p>
 <p>AdMob also asks for a file called <code>app-ads.txt</code> on your own website. AdMob shows its content under Apps, then <strong>app-ads.txt</strong>.</p>
 <div class="note"><strong>Is your game for children?</strong> The game doesn't mark its ad requests as child-directed. If you choose an audience that includes children in Google Play or the App Store, stricter ad rules apply, and a developer must adjust the ads first.</div>
 </section>
@@ -957,7 +979,7 @@ firebase deploy --only firestore:rules --project YOUR_PROJECT_ID</code></pre></d
 <h2><img src="assets/icons/lock.webp" alt="">Privacy policy</h2>
 <p>Both stores ask for a link to your privacy policy. You need to write your own and put it on a public web page. Say what your version really uses:</p>
 <ul>
-  <li>AdMob ads, and the data Google collects for them</li>
+  <li>AdMob ads, and AdSense if you use the web banner, with the data Google collects for them</li>
   <li>In-app purchases, handled by Google and Apple</li>
   <li>Statistics and push, if you turned on <a href="#firebase">Firebase</a>: how the game is played, an id for the app on that device, and how to switch it off in Settings</li>
   <li>Cloud saves, if you turned on Play Games, Game Center or a login: the player's name, account id and game progress, and how to delete them</li>
@@ -966,6 +988,8 @@ firebase deploy --only firestore:rules --project YOUR_PROJECT_ID</code></pre></d
 <h3>Add the link inside the game</h3>
 <p>Apple also wants the link <a href="https://developer.apple.com/app-store/review/guidelines/#privacy">inside the app</a>. Put its address in <code>app.privacyPolicy</code> in <code>brand.json</code>, and it shows at the bottom of the Settings pop-up.</p>
 <div class="shots two"><figure><img src="assets/img/settings.webp" width="480" height="974" loading="lazy" alt="Settings pop-up"><figcaption>The Settings pop-up</figcaption></figure></div>
+<h3>The iOS privacy manifest</h3>
+<p>Apple asks apps to list what they use and collect. The project has this list in <code>ios/Runner/PrivacyInfo.xcprivacy</code>, and Xcode puts it in your app by itself. It covers saved progress, sounds, AdMob, in-app purchases, statistics, push and cloud saves. Change it only if you add or remove one of these, and keep your App Privacy answers the same.</p>
 </section>
 
 <section id="android">
@@ -985,6 +1009,8 @@ keyAlias=upload
 storeFile=upload-keystore.jks</code></pre></div>
 <p><code>storeFile</code> is looked up from the <code>android/app</code> folder.</p>
 <div class="note stop"><strong>Back up both files and the password</strong> in a safe place, and never share them or put them in a public project. If you lose the key, you must ask Google to reset it before you can update your app.</div>
+<h3>Android versions</h3>
+<p>The versions are plain numbers in <code>android/app/build.gradle.kts</code>: <code>compileSdk = 37</code>, <code>targetSdk = 36</code> and <code>minSdk = 24</code> (Android 7.0). Google Play raises the target it asks for about once a year. When it does, change <code>targetSdk</code>, and <code>compileSdk</code> to the same number or higher.</p>
 <h3>3. Build and try it</h3>
 <div class="code"><pre><code>flutter build appbundle</code></pre></div>
 <p>The file to upload is <code>build/app/outputs/bundle/release/app-release.aab</code>. Always try a release build on a real phone first, since some problems only show there:</p>
@@ -1180,7 +1206,7 @@ pubspec.yaml    version, packages, and the list of asset folders</code></pre></d
 <p>These download when you run <code>flutter pub get</code>. Players can read all licences in the game, under Settings, Open-source credits.</p>
 <p><a href="https://pub.dev/packages/firebase_core">firebase_core</a>, <a href="https://pub.dev/packages/firebase_analytics">firebase_analytics</a>, <a href="https://pub.dev/packages/firebase_messaging">firebase_messaging</a>, <a href="https://pub.dev/packages/flutter_local_notifications">flutter_local_notifications</a>, <a href="https://pub.dev/packages/timezone">timezone</a>, <a href="https://pub.dev/packages/flame">flame</a>, <a href="https://pub.dev/packages/flutter_riverpod">flutter_riverpod</a>, <a href="https://pub.dev/packages/flutter_soloud">flutter_soloud</a>, <a href="https://pub.dev/packages/games_services">games_services</a>, <a href="https://pub.dev/packages/go_router">go_router</a>, <a href="https://pub.dev/packages/google_mobile_ads">google_mobile_ads</a>, <a href="https://pub.dev/packages/http">http</a>, <a href="https://pub.dev/packages/crypto">crypto</a>, <a href="https://pub.dev/packages/in_app_purchase">in_app_purchase</a>, <a href="https://pub.dev/packages/in_app_review">in_app_review</a>, <a href="https://pub.dev/packages/shared_preferences">shared_preferences</a>, <a href="https://pub.dev/packages/sign_in_with_apple">sign_in_with_apple</a>, <a href="https://pub.dev/packages/url_launcher">url_launcher</a>, <a href="https://pub.dev/packages/web">web</a>.</p>
 <h3>Services the game can connect to</h3>
-<p><a href="https://admob.google.com">Google AdMob</a>, <a href="https://play.google.com/console">Google Play</a> Billing and Play Games, <a href="https://developer.apple.com/in-app-purchase/">Apple In-App Purchase</a>, Game Center, <a href="https://firebase.google.com">Firebase</a> Authentication, Firestore, Analytics and Cloud Messaging, <a href="https://developers.google.com/identity">Google sign-in</a> and <a href="https://developer.apple.com/sign-in-with-apple/">Sign in with Apple</a>. Each has its own terms, and some can cost money when many people use them.</p>
+<p><a href="https://admob.google.com">Google AdMob</a>, <a href="https://adsense.google.com">Google AdSense</a> (the web banner), <a href="https://play.google.com/console">Google Play</a> Billing and Play Games, <a href="https://developer.apple.com/in-app-purchase/">Apple In-App Purchase</a>, Game Center, <a href="https://firebase.google.com">Firebase</a> Authentication, Firestore, Analytics and Cloud Messaging, <a href="https://developers.google.com/identity">Google sign-in</a> and <a href="https://developer.apple.com/sign-in-with-apple/">Sign in with Apple</a>. Each has its own terms. What they cost is under <a href="#costs">Third-Party Services and Costs</a>.</p>
 <p>This guide uses the Luckiest Guy and Barlow fonts, and pictures from the game. Google, Android, Apple, iPhone, Flutter and other names belong to their owners.</p>
 </section>
 
