@@ -25,9 +25,11 @@
     <p>Make it yours</p>
     <a href="#rename">Rename the app</a>
     <a href="#logo">Logo, icon and colours</a>
+    <a href="#studio">The Studio</a>
     <a href="#settings">All settings</a>
     <a href="#levels">Roads, levels and packs</a>
     <a href="#tower">Tower</a>
+    <a href="#modes">Relax, Rush and own pictures</a>
     <a href="#vehicles">Vehicles</a>
     <a href="#pictures">Profile pictures</a>
     <a href="#sounds">Sounds and music</a>
@@ -79,6 +81,8 @@
   <li>The full source code for <strong>Android, iOS, web, macOS, Windows and Linux</strong></li>
   <li><strong>1,000 levels</strong> in ten packs, plus a daily picture</li>
   <li><strong>Five road layouts</strong>. You pick one for your game</li>
+  <li><strong>Five ways to play</strong>: classic levels, 3D towers, a daily picture, Relax and Rush. Each has its own switch</li>
+  <li><strong>The Studio</strong>, a page on your computer to change the game and draw levels, with a live preview</li>
   <li><strong>Eight vehicle crews</strong>, ten paint colour sets and 100 profile pictures</li>
   <li>A garage, a road map with four lands, a coin shop, lifelines, combos and daily quests</li>
   <li>AdMob ads and in-app purchases</li>
@@ -351,9 +355,37 @@ flutter run</code></pre></div>
 <p>The phone shows black for a moment while the game loads. On Android, change <code>@android:color/black</code> in <code>android/app/src/main/res/values/styles.xml</code> and in <code>values-night/styles.xml</code>. On iOS, open <code>ios/Runner/Base.lproj/LaunchScreen.storyboard</code> in Xcode and change the background colour. For the web, change <code>background_color</code> and <code>theme_color</code> in <code>web/manifest.json</code>. They still have Flutter's default blue.</p>
 </section>
 
+<section id="studio">
+<h2><img src="assets/icons/settings.webp" alt="">The Studio</h2>
+<p>The Studio is a page in your browser that changes the game for you. You pick colours, prices, ways to play and levels, and see each change in the real game next to it. It runs on your own computer, and nothing is sent anywhere.</p>
+<div class="code"><pre><code>flutter pub get
+dart tool/studio/serve.dart</code></pre></div>
+<p>It opens by itself. If it doesn't, open <code>http://localhost:4321</code>. Press <strong>Build the preview</strong> the first time, which takes a minute or two. To stop the Studio, press Ctrl+C in the terminal.</p>
+<figure class="full"><img src="assets/img/studio.webp" width="1440" height="900" loading="lazy" alt="The Studio with ready looks and colours, and the game running next to them"><figcaption>Six ready looks set every colour at once. Then change what you like</figcaption></figure>
+<ul>
+  <li><strong>Changes are a draft</strong> until you press <strong>Save to project</strong>. Then they are written to <code>assets/brand/brand.json</code> and <code>my_levels.json</code>. Build your app as usual to use them.</li>
+  <li><strong>Undo all changes</strong> goes back to what you last saved. The files as they were before that are kept in <code>build/studio_backup/</code>.</li>
+  <li>A choice that can't work is not saved, and the Studio says why.</li>
+  <li>Changed the code or replaced pictures? Press <strong>Build the preview again</strong>.</li>
+  <li>The preview shows no real ads, and the prices in its shop are made up.</li>
+</ul>
+<div class="note"><strong>Is the port in use?</strong> Start it with another number: <code>dart tool/studio/serve.dart 4322</code></div>
+<h3>Make your own levels</h3>
+<p>Open <strong>Level maker</strong>, then draw a picture or drop one on the board, and it becomes blocks. The Studio works out the vehicles and tells you whether the level can be won on each of the five roads. <strong>Play it in the preview</strong> starts it right there.</p>
+<figure class="full"><img src="assets/img/studio-levels.webp" width="1440" height="900" loading="lazy" alt="The level maker with a hot air balloon made of blocks, drawing tools and the result for all five roads"><figcaption>A green dot means the level can be won on every road</figcaption></figure>
+<ul>
+  <li>Pictures are 8 to 40 blocks wide, with up to ten colours and at least 20 blocks.</li>
+  <li>Simple pictures with clear shapes work best: logos, icons and drawings rather than photos.</li>
+  <li><strong>How hard</strong> goes from very easy to very hard.</li>
+  <li><strong>Mirror</strong> draws on both halves at once. The keyboard works too: arrow keys move, space paints.</li>
+  <li>Use only pictures you own or may use. A logo or character of someone else can get your app removed.</li>
+</ul>
+<p>Your levels get a place of their own in the game: see <a href="#modes">Relax, Rush and own pictures</a>. To replace the 1,000 levels on the map, see <a href="#levels">Roads, levels and packs</a>.</p>
+</section>
+
 <section id="settings">
 <h2><img src="assets/icons/settings.webp" alt="">All settings</h2>
-<p>Nearly everything lives in one file: <code>assets/brand/brand.json</code>. Open it in your editor, change a value, save, and start the game again.</p>
+<p>Nearly everything lives in one file: <code>assets/brand/brand.json</code>. Change it in <a href="#studio">the Studio</a>, or open it in your editor, change a value, save, and start the game again.</p>
 <div class="note"><strong>Three rules for this file.</strong> Text goes in "quotes". Numbers, <code>true</code> and <code>false</code> don't. Every line in a list ends with a comma, except the last one. A wrong value stops the game at startup, with a message in the terminal that names the setting.</div>
 
 <h3>Name and look</h3>
@@ -473,6 +505,7 @@ flutter run</code></pre></div>
   <li><code>review</code>: <a href="#reviews">Store reviews</a></li>
   <li><code>account</code>: <a href="#games">Play Games and Game Center</a></li>
   <li><code>modes</code> and <code>tower</code>: <a href="#tower">Tower</a></li>
+  <li><code>rush</code> and <code>ownLevels</code>: <a href="#modes">Relax, Rush and own pictures</a></li>
   <li><code>notifications</code>: <a href="#notify">Reminders</a></li>
   <li><code>analytics</code>: <a href="#firebase">Statistics and push</a></li>
   <li><code>online</code>: <a href="#online">Online-only play</a></li>
@@ -540,7 +573,7 @@ flutter run</code></pre></div>
   <li><strong>Keep exactly 100 pictures in each pack.</strong> Replace a picture instead of adding one, because the daily picture counts on 100.</li>
 </ul>
 <p>Then build the pack you changed, here pack 1:</p>
-<div class="code"><pre><code>dart run tool/build_levels.dart 1</code></pre></div>
+<div class="code"><pre><code>dart tool/build_levels.dart 1</code></pre></div>
 <p>The tool works out the vehicles for all five roads and checks that every level can be won. This can take a few minutes. Without a number it goes through all ten packs. Levels that are already good are kept.</p>
 <p>Want whole packs harder or easier? Change <code>Target.of</code> in <code>lib/engine/level_builder.dart</code>, delete the pack's file in <code>assets/levels/</code>, and build it again.</p>
 <p>To jump straight to one level on your phone, without touching the saved progress:</p>
@@ -558,9 +591,9 @@ flutter run</code></pre></div>
 </ul>
 <h3>Turn towers off</h3>
 <p>Don't want this mode? In <code>brand.json</code>, set <code>tower</code> to <code>false</code> under <code>modes</code>. The Tower button, the list and everything about towers is gone, and the classic levels stay as they are.</p>
-<div class="code"><pre><code>"modes": { "classic": true, "tower": false }</code></pre></div>
+<div class="code"><pre><code>"modes": { "classic": true, "tower": false, "relax": true, "rush": true, "openAfter": 3 }</code></pre></div>
 <h3>Choose what to offer</h3>
-<div class="code"><pre><code>"modes": { "classic": true, "tower": true },
+<div class="code"><pre><code>"modes": { "classic": true, "tower": true, "relax": true, "rush": true, "openAfter": 3 },
 "tower": {
   "packs": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
   "unlockAfter": 10,
@@ -571,7 +604,7 @@ flutter run</code></pre></div>
 }</code></pre></div>
 <div class="scroll"><table>
 <tr><th>Setting</th><th>What it does</th></tr>
-<tr><td><code>modes</code></td><td>Offer the classic levels, Tower, or both. At least one must be <code>true</code></td></tr>
+<tr><td><code>modes</code></td><td>Offer the classic levels, Tower, or both. At least one must be <code>true</code>. The other three are for <a href="#modes">Relax and Rush</a></td></tr>
 <tr><td><code>tower.packs</code></td><td>Which sets of 10 to offer, from <code>1</code> (easiest) to <code>12</code>, in the order you list them. <code>[1, 2, 3]</code> gives the first 30 towers. Works like <code>levels.packs</code></td></tr>
 <tr><td><code>tower.unlockAfter</code></td><td>Classic levels to paint before Tower opens. <code>0</code> opens it at once</td></tr>
 <tr><td><code>tower.unlockAll</code></td><td><code>true</code> opens every tower from the start</td></tr>
@@ -584,8 +617,28 @@ flutter run</code></pre></div>
 <h3>Add your own item</h3>
 <p>The items are short pieces of code in <code>tool/tower_models.dart</code>. Each says which colour a block has at a place, or <code>-1</code> for no block. Places are measured from -1 to 1, so one drawing works at any size, and blocks inside that nobody can see are left out by themselves. Copy one, change it, and run:</p>
 <div class="code"><pre><code>flutter test tool/tower_sheet.dart
-dart run tool/build_towers.dart</code></pre></div>
+dart tool/build_towers.dart</code></pre></div>
 <p>The first saves pictures of all items in <code>build/towers/</code>, so you can see yours. The second works out the vehicles, checks that every tower can be won, and sorts them from easy to hard into sets of 10. The game ships 12 sets. If you make more or fewer, change <code>towerPacks</code> in <code>lib/brand/brand.dart</code>.</p>
+</section>
+
+<section id="modes">
+<h2><img src="assets/icons/star.webp" alt="">Relax, Rush and own pictures</h2>
+<p>Three smaller ways to play. The yellow button next to Tower on the home screen opens them. It has a lock until a new player has painted three levels.</p>
+<div class="shots"><figure><img src="assets/img/more-ways.webp" width="412" height="892" loading="lazy" alt="Pop-up with Relax, Rush and Special pictures"><figcaption><b>More ways to play</b>Only what you offer is shown</figcaption></figure><figure><img src="assets/img/relax.webp" width="412" height="892" loading="lazy" alt="Playing a small picture in Relax"><figcaption><b>Relax</b>Picture after picture, and nobody gets jammed</figcaption></figure><figure><img src="assets/img/rush.webp" width="412" height="892" loading="lazy" alt="Rush with a clock and a count of pictures"><figcaption><b>Rush</b>As many small pictures as possible in two minutes</figcaption></figure></div>
+<ul>
+  <li><strong>Relax:</strong> all levels in another order, starting with small ones. When every parking space is taken, a vehicle goes back in line, so the picture always gets finished. There are no stars or lifelines.</li>
+  <li><strong>Rush:</strong> the clock starts with the first vehicle and stops between pictures. A vehicle without a parking space costs five seconds. The game keeps the best score.</li>
+  <li><strong>Special pictures:</strong> the levels you make in <a href="#studio">the Studio</a>, all open at once, with stars. Six examples are in the project. Delete them to leave this part out.</li>
+</ul>
+<div class="scroll"><table>
+<tr><th>Setting</th><th>What it does</th></tr>
+<tr><td><code>modes.relax</code>, <code>modes.rush</code></td><td><code>false</code> takes that way to play out of the game</td></tr>
+<tr><td><code>modes.openAfter</code></td><td>Levels to paint before the button opens. <code>0</code> opens it at once</td></tr>
+<tr><td><code>rush.seconds</code></td><td>Length of a game of Rush, from <code>30</code> to <code>600</code></td></tr>
+<tr><td><code>rush.jamSeconds</code></td><td>Seconds lost when every parking space is taken, from <code>0</code> to <code>60</code></td></tr>
+<tr><td><code>ownLevels.title</code></td><td>What the game calls your own pictures</td></tr>
+<tr><td><code>economy.relaxCoins</code>, <code>economy.rushCoins</code></td><td>Coins for each picture painted in Relax and in Rush</td></tr>
+</table></div>
 </section>
 
 <section id="vehicles">
@@ -919,7 +972,7 @@ firebase deploy --only firestore:rules --project YOUR_PROJECT_ID</code></pre></d
   <li>Turn on <strong>Google Analytics</strong>: in the menu, open Analytics and follow the steps. Do this before you download the files below.</li>
   <li>In Project settings, add an <strong>Android</strong> app with your package id and an <strong>iOS</strong> app with your bundle id. Skip the steps about adding code: they are done.</li>
   <li>Download <code>google-services.json</code> and <code>GoogleService-Info.plist</code>. Then run this in the project folder, with the paths of your files:
-<div class="code"><pre><code>dart run tool/firebase.dart google-services.json GoogleService-Info.plist</code></pre></div></li>
+<div class="code"><pre><code>dart tool/firebase.dart google-services.json GoogleService-Info.plist</code></pre></div></li>
 </ol>
 <p>This writes <code>assets/brand/firebase.json</code>, the only file the game needs. Don't copy the two downloads into the project.</p>
 <h4>For the web</h4>
@@ -1145,7 +1198,7 @@ pod install --repo-update</code></pre></div></details>
 <section id="files">
 <h2><img src="assets/icons/daily.webp" alt="">File structure</h2>
 <div class="code"><pre><code>assets/
-  brand/        brand.json (all settings), notifications.json, logo.webp, logo.json
+  brand/        brand.json (all settings), my_levels.json (your own levels), notifications.json, logo.webp, logo.json
   audio/        sounds and music
   fonts/        fonts
   icons/        menu icons
@@ -1169,22 +1222,26 @@ lib/            the game's code
   providers/    coins, progress, quests and other saved things
   screens/      every page and pop-up
   tower/        the Tower mode
+  modes/        Relax, Rush and your own pictures
   services/     ads, shop, sound, reviews, login, cloud saves, statistics and notifications
   widgets/      buttons, signs and other shared parts
   wrteam_intro/ the opening animation
 tool/           helper tools, listed below
+  studio/       the Studio
 test/           automatic checks
 android/ ios/ web/ macos/ windows/ linux/
 pubspec.yaml    version, packages, and the list of asset folders</code></pre></div>
 <h3>Tools</h3>
 <div class="scroll"><table>
 <tr><th>Command</th><th>What it does</th></tr>
+<tr><td><code>dart tool/studio/serve.dart</code></td><td>Opens <a href="#studio">the Studio</a></td></tr>
+<tr><td><code>dart tool/studio_levels.dart</code></td><td>Works out the vehicles for levels in <code>my_levels.json</code> that have none, if you write that file by hand</td></tr>
 <tr><td><code>flutter test tool/screenshots.dart</code></td><td>Saves pictures of every screen</td></tr>
 <tr><td><code>flutter test tool/draw_brand_art.dart</code></td><td>Redraws the app icon in your colours</td></tr>
 <tr><td><code>python3 tool/apply_icons.py</code></td><td>Copies the icon to every platform</td></tr>
-<tr><td><code>dart run tool/build_levels.dart</code></td><td>Builds levels from <code>library/pictures.json</code></td></tr>
+<tr><td><code>dart tool/build_levels.dart</code></td><td>Builds levels from <code>library/pictures.json</code></td></tr>
 <tr><td><code>flutter run -t tool/level.dart --dart-define=LEVEL=100</code></td><td>Opens one level</td></tr>
-<tr><td><code>dart run tool/firebase.dart</code></td><td>Writes <code>firebase.json</code> from the files Firebase gives you</td></tr>
+<tr><td><code>dart tool/firebase.dart</code></td><td>Writes <code>firebase.json</code> from the files Firebase gives you</td></tr>
 <tr><td><code>flutter test tool/coins.dart</code></td><td>Shows what a player earns with your numbers</td></tr>
 <tr><td><code>flutter run --profile -t tool/speed.dart</code></td><td>Measures how fast each screen draws on your device</td></tr>
 <tr><td><code>bash tool/blender/render_all.sh</code></td><td>Renders all art again with Blender 5</td></tr>
@@ -1215,6 +1272,9 @@ pubspec.yaml    version, packages, and the list of asset folders</code></pre></d
 <h2><img src="assets/icons/daily.webp" alt="">Changelog</h2>
 <h3>Version 1.1.0</h3>
 <ul>
+  <li>The Studio: change settings and make levels in your browser, with the game running next to them</li>
+  <li>Relax, where nobody gets jammed, and Rush, a race against the clock. Each can be turned off</li>
+  <li>Special pictures: a place in the game for levels you make yourself</li>
   <li>Levels end with a final stretch: once a level can't be lost any more, the last vehicles drive out by themselves and speed up, and the sounds climb to the last block. New settings: <code>gameplay.finishSpeed</code> and <code>gameplay.extras.finishByItself</code></li>
   <li>Three stars are easier to earn. They depend on how often every parking space was full, and longer levels allow more of it</li>
   <li>Tower, a second way to play: the same game in 3D, with 120 items in 12 sets of 10 to build floor by floor. It can be turned off</li>
@@ -1225,7 +1285,7 @@ pubspec.yaml    version, packages, and the list of asset folders</code></pre></d
   <li>The garage shows three cards in a row on phones, and one swipe is enough to go back on Android</li>
   <li>Players get their Google, Apple, Play Games or Game Center name when they sign in</li>
   <li>New switches in Settings: Reminders, Game news and Share play stats</li>
-  <li>New in <code>brand.json</code>: <code>notifications</code>, <code>analytics</code>, <code>modes</code>, <code>tower</code>, <code>economy.towerCoins</code>, <code>gameplay.finishSpeed</code> and <code>gameplay.extras.finishByItself</code>. If you update, copy them into yours with the new <code>levels</code> settings, and add <code>notifications.json</code></li>
+  <li>New in <code>brand.json</code>: <code>notifications</code>, <code>analytics</code>, <code>modes</code>, <code>tower</code>, <code>rush</code>, <code>ownLevels</code>, <code>economy.towerCoins</code>, <code>economy.relaxCoins</code>, <code>economy.rushCoins</code>, <code>gameplay.finishSpeed</code> and <code>gameplay.extras.finishByItself</code>. If you update, copy them into yours with the new <code>levels</code> settings, and add <code>notifications.json</code> and <code>my_levels.json</code></li>
 </ul>
 <h3>Version 1.0.0</h3>
 <ul>
