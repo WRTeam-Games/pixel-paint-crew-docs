@@ -462,7 +462,7 @@ flutter run</code></pre></div>
 <tr><td><code>graphics</code></td><td><code>auto</code> gives slow devices lighter graphics. <code>full</code> or <code>light</code> fixes it for everyone</td></tr>
 <tr><td><code>speeds</code></td><td>Steps of the speed button after 1x, for <code>everyone</code> and for <code>premium</code> players. Above 1 and up to 3</td></tr>
 <tr><td><code>finishSpeed</code></td><td>How much faster a level runs at the very end, from <code>1</code> (off) to <code>3</code>. It starts once 70% is painted and there is a parking space for every vehicle left, so it can never make a player lose. Together with the speed button the game never runs above 4x</td></tr>
-<tr><td><code>extras</code></td><td>Switches for <code>combos</code>, <code>goldBlocks</code>, <code>mysteryVehicles</code>, <code>boosters</code>, <code>speedButton</code> and <code>dailyQuests</code></td></tr>
+<tr><td><code>extras</code></td><td>Switches for <code>combos</code>, <code>goldBlocks</code>, <code>mysteryVehicles</code>, <code>boosters</code>, <code>speedButton</code>, <code>dailyQuests</code> and <code>finishByItself</code>. The last one lets the vehicles left in the final stretch drive out by themselves. With <code>false</code>, the player sends every one</td></tr>
 </table></div>
 <p>The first three have two values: <code>loop</code> for the loop road, and <code>line</code> for the four straight roads. A premium player is anyone who bought No more ads or the Premium crew pass.</p>
 
@@ -1215,7 +1215,7 @@ pubspec.yaml    version, packages, and the list of asset folders</code></pre></d
 <h2><img src="assets/icons/daily.webp" alt="">Changelog</h2>
 <h3>Version 1.1.0</h3>
 <ul>
-  <li>Levels end with a final stretch: once a level can't be lost any more, the last vehicles speed up and the sounds climb to the last block. New setting: <code>gameplay.finishSpeed</code></li>
+  <li>Levels end with a final stretch: once a level can't be lost any more, the last vehicles drive out by themselves and speed up, and the sounds climb to the last block. New settings: <code>gameplay.finishSpeed</code> and <code>gameplay.extras.finishByItself</code></li>
   <li>Three stars are easier to earn. They depend on how often every parking space was full, and longer levels allow more of it</li>
   <li>Tower, a second way to play: the same game in 3D, with 120 items in 12 sets of 10 to build floor by floor. It can be turned off</li>
   <li>Reminders on Android, iOS and macOS, with your own words and quiet hours</li>
@@ -1225,7 +1225,7 @@ pubspec.yaml    version, packages, and the list of asset folders</code></pre></d
   <li>The garage shows three cards in a row on phones, and one swipe is enough to go back on Android</li>
   <li>Players get their Google, Apple, Play Games or Game Center name when they sign in</li>
   <li>New switches in Settings: Reminders, Game news and Share play stats</li>
-  <li>New in <code>brand.json</code>: <code>notifications</code>, <code>analytics</code>, <code>modes</code>, <code>tower</code>, <code>economy.towerCoins</code> and <code>gameplay.finishSpeed</code>. If you update, copy them into yours with the new <code>levels</code> settings, and add <code>notifications.json</code></li>
+  <li>New in <code>brand.json</code>: <code>notifications</code>, <code>analytics</code>, <code>modes</code>, <code>tower</code>, <code>economy.towerCoins</code>, <code>gameplay.finishSpeed</code> and <code>gameplay.extras.finishByItself</code>. If you update, copy them into yours with the new <code>levels</code> settings, and add <code>notifications.json</code></li>
 </ul>
 <h3>Version 1.0.0</h3>
 <ul>
