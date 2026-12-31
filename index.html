@@ -29,7 +29,7 @@
     <a href="#settings">All settings</a>
     <a href="#levels">Roads, levels and packs</a>
     <a href="#tower">Tower</a>
-    <a href="#modes">Relax, Rush and own pictures</a>
+    <a href="#modes">Collect, Relax, Rush and own pictures</a>
     <a href="#vehicles">Vehicles</a>
     <a href="#pictures">Profile pictures</a>
     <a href="#sounds">Sounds and music</a>
@@ -81,7 +81,7 @@
   <li>The full source code for <strong>Android, iOS, web, macOS, Windows and Linux</strong></li>
   <li><strong>1,000 levels</strong> in ten packs, plus a daily picture</li>
   <li><strong>Five road layouts</strong>. You pick one for your game</li>
-  <li><strong>Five ways to play</strong>: classic levels, 3D towers, a daily picture, Relax and Rush. Each has its own switch</li>
+  <li><strong>Six ways to play</strong>: classic levels, 3D towers, a daily picture, Collect, Relax and Rush. Each has its own switch</li>
   <li><strong>The Studio</strong>, a page on your computer to change the game and draw levels, with a live preview</li>
   <li><strong>Eight vehicle crews</strong>, ten paint colour sets and 100 profile pictures</li>
   <li>A garage, a road map with four lands, a coin shop, lifelines, combos and daily quests</li>
@@ -378,10 +378,11 @@ dart tool/studio/serve.dart</code></pre></div>
   <li>Pictures are 8 to 40 blocks wide, with up to ten colours and at least 20 blocks.</li>
   <li>Simple pictures with clear shapes work best: logos, icons and drawings rather than photos.</li>
   <li><strong>How hard</strong> goes from very easy to very hard.</li>
+  <li><strong>The crew</strong> paints the picture, or takes it apart as in <a href="#modes">Collect</a>. Each choice gets vehicles of its own.</li>
   <li><strong>Mirror</strong> draws on both halves at once. The keyboard works too: arrow keys move, space paints.</li>
   <li>Use only pictures you own or may use. A logo or character of someone else can get your app removed.</li>
 </ul>
-<p>Your levels get a place of their own in the game: see <a href="#modes">Relax, Rush and own pictures</a>. To replace the 1,000 levels on the map, see <a href="#levels">Roads, levels and packs</a>.</p>
+<p>Your levels get a place of their own in the game: see <a href="#modes">Collect, Relax, Rush and own pictures</a>. To replace the 1,000 levels on the map, see <a href="#levels">Roads, levels and packs</a>.</p>
 </section>
 
 <section id="settings">
@@ -506,7 +507,7 @@ dart tool/studio/serve.dart</code></pre></div>
   <li><code>review</code>: <a href="#reviews">Store reviews</a></li>
   <li><code>account</code>: <a href="#games">Play Games and Game Center</a></li>
   <li><code>modes</code> and <code>tower</code>: <a href="#tower">Tower</a></li>
-  <li><code>rush</code> and <code>ownLevels</code>: <a href="#modes">Relax, Rush and own pictures</a></li>
+  <li><code>collect</code>, <code>rush</code> and <code>ownLevels</code>: <a href="#modes">Collect, Relax, Rush and own pictures</a></li>
   <li><code>notifications</code>: <a href="#notify">Reminders</a></li>
   <li><code>analytics</code>: <a href="#firebase">Statistics and push</a></li>
   <li><code>online</code>: <a href="#online">Online-only play</a></li>
@@ -592,9 +593,9 @@ dart tool/studio/serve.dart</code></pre></div>
 </ul>
 <h3>Turn towers off</h3>
 <p>Don't want this mode? In <code>brand.json</code>, set <code>tower</code> to <code>false</code> under <code>modes</code>. The Tower button, the list and everything about towers is gone, and the classic levels stay as they are.</p>
-<div class="code"><pre><code>"modes": { "classic": true, "tower": false, "relax": true, "rush": true, "openAfter": 3 }</code></pre></div>
+<div class="code"><pre><code>"modes": { "classic": true, "tower": false, "collect": true, "relax": true, "rush": true, "openAfter": 3 }</code></pre></div>
 <h3>Choose what to offer</h3>
-<div class="code"><pre><code>"modes": { "classic": true, "tower": true, "relax": true, "rush": true, "openAfter": 3 },
+<div class="code"><pre><code>"modes": { "classic": true, "tower": true, "collect": true, "relax": true, "rush": true, "openAfter": 3 },
 "tower": {
   "packs": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
   "unlockAfter": 10,
@@ -605,7 +606,7 @@ dart tool/studio/serve.dart</code></pre></div>
 }</code></pre></div>
 <div class="scroll"><table>
 <tr><th>Setting</th><th>What it does</th></tr>
-<tr><td><code>modes</code></td><td>Offer the classic levels, Tower, or both. At least one must be <code>true</code>. The other three are for <a href="#modes">Relax and Rush</a></td></tr>
+<tr><td><code>modes</code></td><td>Offer the classic levels, Tower, or both. At least one must be <code>true</code>. The others are for <a href="#modes">Collect, Relax and Rush</a></td></tr>
 <tr><td><code>tower.packs</code></td><td>Which sets of 10 to offer, from <code>1</code> (easiest) to <code>12</code>, in the order you list them. <code>[1, 2, 3]</code> gives the first 30 towers. Works like <code>levels.packs</code></td></tr>
 <tr><td><code>tower.unlockAfter</code></td><td>Classic levels to paint before Tower opens. <code>0</code> opens it at once</td></tr>
 <tr><td><code>tower.unlockAll</code></td><td><code>true</code> opens every tower from the start</td></tr>
@@ -623,18 +624,21 @@ dart tool/build_towers.dart</code></pre></div>
 </section>
 
 <section id="modes">
-<h2><img src="assets/icons/star.webp" alt="">Relax, Rush and own pictures</h2>
-<p>Three smaller ways to play. The yellow button next to Tower on the home screen opens them. It has a lock until a new player has painted three levels.</p>
-<div class="shots"><figure><img src="assets/img/more-ways.webp" width="412" height="892" loading="lazy" alt="Pop-up with Relax, Rush and Special pictures"><figcaption><b>More ways to play</b>Only what you offer is shown</figcaption></figure><figure><img src="assets/img/relax.webp" width="412" height="892" loading="lazy" alt="Playing a small picture in Relax"><figcaption><b>Relax</b>Picture after picture, and nobody gets jammed</figcaption></figure><figure><img src="assets/img/rush.webp" width="412" height="892" loading="lazy" alt="Rush with a clock and a count of pictures"><figcaption><b>Rush</b>As many small pictures as possible in two minutes</figcaption></figure></div>
+<h2><img src="assets/icons/star.webp" alt="">Collect, Relax, Rush and own pictures</h2>
+<p>Four more ways to play. The yellow button next to Tower on the home screen opens them. It has a lock until a new player has painted three levels.</p>
+<div class="shots"><figure><img src="assets/img/more-ways.webp" width="412" height="892" loading="lazy" alt="Pop-up with Collect, Relax, Rush and Special pictures"><figcaption><b>More ways to play</b>Only what you offer is shown</figcaption></figure><figure><img src="assets/img/collect.webp" width="412" height="892" loading="lazy" alt="Blocks fly out of a picture and into a vehicle in Collect"><figcaption><b>Collect</b>The crew takes the picture apart, line by line</figcaption></figure><figure><img src="assets/img/relax.webp" width="412" height="892" loading="lazy" alt="Playing a small picture in Relax"><figcaption><b>Relax</b>Picture after picture, and nobody gets jammed</figcaption></figure><figure><img src="assets/img/rush.webp" width="412" height="892" loading="lazy" alt="Rush with a clock and a count of pictures"><figcaption><b>Rush</b>As many small pictures as possible in two minutes</figcaption></figure></div>
 <ul>
+  <li><strong>Collect:</strong> the other way round. The picture is already there, and the crew takes it apart. A vehicle takes every block of its colour in a line, until another colour is in the way, and drives off when it is full. There are 200 pictures, from small to large, with stars, lifelines and a short lesson for the first one.</li>
   <li><strong>Relax:</strong> all levels in another order, starting with small ones. When every parking space is taken, a vehicle goes back in line, so the picture always gets finished. There are no stars or lifelines.</li>
   <li><strong>Rush:</strong> the clock starts with the first vehicle and stops between pictures. A vehicle without a parking space costs five seconds. The game keeps the best score.</li>
   <li><strong>Special pictures:</strong> the levels you make in <a href="#studio">the Studio</a>, all open at once, with stars. Six examples are in the project. Delete them to leave this part out.</li>
 </ul>
 <div class="scroll"><table>
 <tr><th>Setting</th><th>What it does</th></tr>
-<tr><td><code>modes.relax</code>, <code>modes.rush</code></td><td><code>false</code> takes that way to play out of the game</td></tr>
+<tr><td><code>modes.collect</code>, <code>modes.relax</code>, <code>modes.rush</code></td><td><code>false</code> takes that way to play out of the game</td></tr>
 <tr><td><code>modes.openAfter</code></td><td>Levels to paint before the button opens. <code>0</code> opens it at once</td></tr>
+<tr><td><code>collect.count</code></td><td>How many of the 200 pictures to offer, small ones first. <code>0</code> offers all of them</td></tr>
+<tr><td><code>collect.unlockAll</code></td><td><code>true</code> opens every one from the start</td></tr>
 <tr><td><code>rush.seconds</code></td><td>Length of a game of Rush, from <code>30</code> to <code>600</code></td></tr>
 <tr><td><code>rush.jamSeconds</code></td><td>Seconds lost when every parking space is taken, from <code>0</code> to <code>60</code></td></tr>
 <tr><td><code>ownLevels.title</code></td><td>What the game calls your own pictures</td></tr>
@@ -1223,7 +1227,7 @@ lib/            the game's code
   providers/    coins, progress, quests and other saved things
   screens/      every page and pop-up
   tower/        the Tower mode
-  modes/        Relax, Rush and your own pictures
+  modes/        Collect, Relax, Rush and your own pictures
   services/     ads, shop, sound, reviews, login, cloud saves, statistics and notifications
   widgets/      buttons, signs and other shared parts
   wrteam_intro/ the opening animation
@@ -1271,11 +1275,12 @@ pubspec.yaml    version, packages, and the list of asset folders</code></pre></d
 
 <section id="changes">
 <h2><img src="assets/icons/daily.webp" alt="">Changelog</h2>
-<h3>Version 1.1.0</h3>
+<h3>Version 2.0.0</h3>
 <ul>
+  <li>Collect, the game the other way round: the picture is there, and vehicles take it apart line by line. 200 pictures with vehicles of their own on every road</li>
   <li>The Studio: change settings and make levels in your browser, with the game running next to them</li>
   <li>Relax, where nobody gets jammed, and Rush, a race against the clock. Each can be turned off</li>
-  <li>Special pictures: a place in the game for levels you make yourself</li>
+  <li>Special pictures: a place in the game for levels you make yourself, to paint or to take apart</li>
   <li>Levels end with a final stretch: once a level can't be lost any more, the last vehicles drive out by themselves and speed up, and the sounds climb to the last block. New settings: <code>gameplay.finishSpeed</code> and <code>gameplay.extras.finishByItself</code></li>
   <li>Three stars are easier to earn. They depend on how often every parking space was full, and longer levels allow more of it</li>
   <li>Tower, a second way to play: the same game in 3D, with 120 items in 12 sets of 10 to build floor by floor. It can be turned off</li>
@@ -1286,7 +1291,7 @@ pubspec.yaml    version, packages, and the list of asset folders</code></pre></d
   <li>The garage shows three cards in a row on phones, and one swipe is enough to go back on Android</li>
   <li>Players get their Google, Apple, Play Games or Game Center name when they sign in</li>
   <li>New switches in Settings: Reminders, Game news and Share play stats</li>
-  <li>New in <code>brand.json</code>: <code>notifications</code>, <code>analytics</code>, <code>modes</code>, <code>tower</code>, <code>rush</code>, <code>ownLevels</code>, <code>economy.towerCoins</code>, <code>economy.relaxCoins</code>, <code>economy.rushCoins</code>, <code>gameplay.finishSpeed</code> and <code>gameplay.extras.finishByItself</code>. If you update, copy them into yours with the new <code>levels</code> settings, and add <code>notifications.json</code> and <code>my_levels.json</code></li>
+  <li>New in <code>brand.json</code>: <code>notifications</code>, <code>analytics</code>, <code>modes</code>, <code>tower</code>, <code>collect</code>, <code>rush</code>, <code>ownLevels</code>, <code>economy.towerCoins</code>, <code>economy.relaxCoins</code>, <code>economy.rushCoins</code>, <code>gameplay.finishSpeed</code> and <code>gameplay.extras.finishByItself</code>. If you update, copy them into yours with the new <code>levels</code> settings, and add <code>notifications.json</code> and <code>my_levels.json</code></li>
 </ul>
 <h3>Version 1.0.0</h3>
 <ul>
