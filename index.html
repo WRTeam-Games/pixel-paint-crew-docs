@@ -318,7 +318,7 @@ flutter run</code></pre></div>
   <figure><img src="assets/img/icon-back.webp" width="256" height="256" alt="Back layer"><figcaption><b>android_background.png</b>The layer behind it</figcaption></figure>
 </div>
 <ol>
-  <li>Replace those three files with your own. Or redraw the paint car in your brand colours:
+  <li>Replace those three files with your own. Or draw a simple paint car in your brand colours. This replaces the ladybug:
 <div class="code"><pre><code>flutter test tool/draw_brand_art.dart</code></pre></div></li>
   <li>Copy the icon to Android, iOS, macOS, web and Windows in all sizes:
 <div class="code"><pre><code>python3 tool/apply_icons.py</code></pre></div></li>
@@ -1242,7 +1242,7 @@ pubspec.yaml    version, packages, and the list of asset folders</code></pre></d
 <tr><td><code>dart tool/studio/serve.dart</code></td><td>Opens <a href="#studio">the Studio</a></td></tr>
 <tr><td><code>dart tool/studio_levels.dart</code></td><td>Works out the vehicles for levels in <code>my_levels.json</code> that have none, if you write that file by hand</td></tr>
 <tr><td><code>flutter test tool/screenshots.dart</code></td><td>Saves pictures of every screen</td></tr>
-<tr><td><code>flutter test tool/draw_brand_art.dart</code></td><td>Redraws the app icon in your colours</td></tr>
+<tr><td><code>flutter test tool/draw_brand_art.dart</code></td><td>Replaces the app icon with a simple paint car in your colours</td></tr>
 <tr><td><code>python3 tool/apply_icons.py</code></td><td>Copies the icon to every platform</td></tr>
 <tr><td><code>dart tool/build_levels.dart</code></td><td>Builds levels from <code>library/pictures.json</code></td></tr>
 <tr><td><code>flutter run -t tool/level.dart --dart-define=LEVEL=100</code></td><td>Opens one level</td></tr>
@@ -1288,6 +1288,8 @@ pubspec.yaml    version, packages, and the list of asset folders</code></pre></d
   <li>Play statistics with Firebase Analytics</li>
   <li>Push messages with Firebase Cloud Messaging, which can open a screen or a level</li>
   <li>Classic levels are harder and grow: pictures from 16 to 40 blocks wide, and four to six lanes of vehicles. New settings: <code>levels.difficulty</code>, <code>levels.largestPicture</code> and <code>levels.mostLanes</code></li>
+  <li>A new app icon: the ladybug car, modelled in Blender</li>
+  <li>The keyboard works in levels on computers: 1 to 6 for the lanes, Q to Y for parked vehicles, Esc for a break</li>
   <li>The garage shows three cards in a row on phones, and one swipe is enough to go back on Android</li>
   <li>Players get their Google, Apple, Play Games or Game Center name when they sign in</li>
   <li>New switches in Settings: Reminders, Game news and Share play stats</li>
